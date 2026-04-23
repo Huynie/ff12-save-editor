@@ -38,6 +38,19 @@ export function writeI32(buf, offset, val) {
   buf[o + 3] = (val >> 24) & 0xff;
 }
 
+export function readF32(buf, offset) {
+  const o = SAVE_HEADER_SIZE + offset;
+  const arr = new Uint8Array([buf[o], buf[o+1], buf[o+2], buf[o+3]]);
+  return new DataView(arr.buffer).getFloat32(0, true);
+}
+
+export function writeF32(buf, offset, val) {
+  const o = SAVE_HEADER_SIZE + offset;
+  const arr = new Uint8Array(4);
+  new DataView(arr.buffer).setFloat32(0, val, true);
+  for (let i = 0; i < 4; i++) buf[o + i] = arr[i];
+}
+
 // --- Character block helpers ---
 
 export function charBase(charIdx) {

@@ -1,5 +1,5 @@
 import { OFF } from './offsets.js';
-import { readU8, readU16, readI32, readU32, writeU8, writeU16, writeI32, charBase, detectAndExtract } from './binary.js';
+import { readU8, readU16, readI32, readU32, readF32, writeU8, writeU16, writeI32, writeF32, charBase, detectAndExtract } from './binary.js';
 import { state, setSaveData, saveData, saveFormat, saveOriginal, saveFilename } from './state.js';
 import {
   MAIN_CHARS, ESPERS, LICENSES, CONSUMABLE_ITEMS,
@@ -59,10 +59,9 @@ export function readSaveIntoState() {
   state.gil     = readU32(buf, OFF.GIL);
   state.clanPts = readU32(buf, OFF.CLAN_POINTS);
 
-  const gt      = readI32(buf, OFF.GAME_TIME);
-  state.hours   = Math.floor(gt / 360000);
-  state.mins    = Math.floor((gt % 360000) / 6000);
-  state.secs    = Math.floor((gt % 6000) / 100);
+  state.hours   = readU16(buf, OFF.GAME_DSPL_HOURS);
+  state.mins    = readU8(buf,  OFF.GAME_DSPL_MINS);
+  state.secs    = readU8(buf,  OFF.GAME_DSPL_SECS);
 
   const weakByte = readU8(buf, OFF.WEAKMODE);
   state.weakMode = (weakByte & 0x40) !== 0;
@@ -77,10 +76,10 @@ export function readSaveIntoState() {
 
     ch.maxHp       = readI32(buf, base + OFF.CHAR_MAX_HP);
     ch.maxMp       = readI32(buf, base + OFF.CHAR_MAX_MP);
-    ch.strength    = readU8(buf,  base + OFF.CHAR_STRENGTH);
-    ch.magPwr      = readU8(buf,  base + OFF.CHAR_MAGPWR);
-    ch.vitality    = readU8(buf,  base + OFF.CHAR_VITALITY);
-    ch.speed       = readU8(buf,  base + OFF.CHAR_SPEED);
+    ch.strength    = Math.round(readF32(buf, base + OFF.CHAR_STRENGTH));
+    ch.magPwr      = Math.round(readF32(buf, base + OFF.CHAR_MAGPWR));
+    ch.vitality    = Math.round(readF32(buf, base + OFF.CHAR_VITALITY));
+    ch.speed       = Math.round(readF32(buf, base + OFF.CHAR_SPEED));
     ch.exp         = readI32(buf, base + OFF.CHAR_EXP);
     ch.lp          = readI32(buf, base + OFF.CHAR_LP);
     ch.level       = readU8(buf,  base + OFF.CHAR_LEVEL);
@@ -88,9 +87,8 @@ export function readSaveIntoState() {
     ch.gambitSlots = readU8(buf,  base + OFF.CHAR_GAMBIT_COUNT);
 
     for (let li = 0; li < LICENSES.length; li++) {
-      const byteIdx = Math.floor(li / 8);
-      const bitIdx  = li % 8;
-      ch.licenses[li] = ((readU8(buf, base + OFF.CHAR_LB + byteIdx) >> bitIdx) & 1) === 1;
+      const bi = LICENSES[li].bitIndex;
+      ch.licenses[li] = ((readU8(buf, base + OFF.CHAR_LB + Math.floor(bi / 8)) >> (bi % 8)) & 1) === 1;
     }
 
     for (let ei = 0; ei < Math.min(STATUS_EFFECTS.length, 96); ei++) {
@@ -151,6 +149,9 @@ export function saveChanges() {
   const gt = ((state.hours * 3600) + (state.mins * 60) + state.secs) * 100;
   writeI32(buf, OFF.GAME_TIME,      gt);
   writeI32(buf, OFF.GAME_TIME_SYNC, gt);
+  writeU16(buf, OFF.GAME_DSPL_HOURS, state.hours);
+  writeU8(buf,  OFF.GAME_DSPL_MINS,  state.mins);
+  writeU8(buf,  OFF.GAME_DSPL_SECS,  state.secs);
 
   let weakByte = readU8(buf, OFF.WEAKMODE);
   weakByte = state.weakMode ? (weakByte | 0x40) : (weakByte & ~0x40);
@@ -173,10 +174,10 @@ export function saveChanges() {
 
     writeI32(buf, base + OFF.CHAR_MAX_HP,      Math.min(99999, Math.max(1,  ch.maxHp)));
     writeI32(buf, base + OFF.CHAR_MAX_MP,      Math.min(9999,  Math.max(0,  ch.maxMp)));
-    writeU8(buf,  base + OFF.CHAR_STRENGTH,    Math.min(99,    Math.max(0,  ch.strength)));
-    writeU8(buf,  base + OFF.CHAR_MAGPWR,      Math.min(99,    Math.max(0,  ch.magPwr)));
-    writeU8(buf,  base + OFF.CHAR_VITALITY,    Math.min(99,    Math.max(0,  ch.vitality)));
-    writeU8(buf,  base + OFF.CHAR_SPEED,       Math.min(99,    Math.max(0,  ch.speed)));
+    writeF32(buf, base + OFF.CHAR_STRENGTH,    Math.min(99,    Math.max(0,  ch.strength)));
+    writeF32(buf, base + OFF.CHAR_MAGPWR,      Math.min(99,    Math.max(0,  ch.magPwr)));
+    writeF32(buf, base + OFF.CHAR_VITALITY,    Math.min(99,    Math.max(0,  ch.vitality)));
+    writeF32(buf, base + OFF.CHAR_SPEED,       Math.min(99,    Math.max(0,  ch.speed)));
     writeI32(buf, base + OFF.CHAR_EXP,         Math.min(99999999, Math.max(0, ch.exp)));
     writeI32(buf, base + OFF.CHAR_LP,          Math.min(99999, Math.max(0,  ch.lp)));
     writeU8(buf,  base + OFF.CHAR_LEVEL,       Math.min(99,    Math.max(1,  ch.level)));
@@ -184,11 +185,11 @@ export function saveChanges() {
     writeU8(buf,  base + OFF.CHAR_GAMBIT_COUNT, Math.min(12,   Math.max(1,  ch.gambitSlots)));
 
     for (let li = 0; li < LICENSES.length; li++) {
-      const byteIdx = Math.floor(li / 8);
-      const bitIdx  = li % 8;
+      const bi = LICENSES[li].bitIndex;
+      const byteIdx = Math.floor(bi / 8);
       if (byteIdx < 45) {
         let b = readU8(buf, base + OFF.CHAR_LB + byteIdx);
-        b = ch.licenses[li] ? (b | (1 << bitIdx)) : (b & ~(1 << bitIdx));
+        b = ch.licenses[li] ? (b | (1 << (bi % 8))) : (b & ~(1 << (bi % 8)));
         writeU8(buf, base + OFF.CHAR_LB + byteIdx, b);
       }
     }
