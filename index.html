@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FFXII IZJS Save Editor</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="logo">
+      <div class="logo-emblem">⚔</div>
+      <div>
+        <h1>IVALICE CHRONICLE</h1>
+        <p>Final Fantasy XII · IZJS · Save Editor</p>
+      </div>
+    </div>
+    <div class="header-status">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">No save loaded</span>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <div class="sidebar-section">File</div>
+      <div class="nav-item active" onclick="showPage('home')" id="nav-home">
+        <span class="icon">🏠</span> Home
+      </div>
+
+      <div class="sidebar-section">General</div>
+      <div class="nav-item" onclick="showPage('general')" id="nav-general">
+        <span class="icon">📜</span> General
+      </div>
+      <div class="nav-item" onclick="showPage('party')" id="nav-party">
+        <span class="icon">👥</span> Party
+      </div>
+
+      <div class="sidebar-section">Characters</div>
+      <div class="nav-item" onclick="showPage('characters')" id="nav-characters">
+        <span class="icon">🗡</span> Stats & Equipment
+      </div>
+      <div class="nav-item" onclick="showPage('licenses')" id="nav-licenses">
+        <span class="icon">📋</span> License Board
+      </div>
+      <div class="nav-item" onclick="showPage('gambits')" id="nav-gambits">
+        <span class="icon">🔮</span> Gambits
+      </div>
+      <div class="nav-item" onclick="showPage('effects')" id="nav-effects">
+        <span class="icon">✨</span> Status Effects
+      </div>
+
+      <div class="sidebar-section">Inventory</div>
+      <div class="nav-item" onclick="showPage('equipment')" id="nav-equipment">
+        <span class="icon">🛡</span> Equipment
+      </div>
+      <div class="nav-item" onclick="showPage('items')" id="nav-items">
+        <span class="icon">🧪</span> Items
+      </div>
+      <div class="nav-item" onclick="showPage('loot')" id="nav-loot">
+        <span class="icon">💎</span> Loot
+      </div>
+      <div class="nav-item" onclick="showPage('abilities')" id="nav-abilities">
+        <span class="icon">📖</span> Abilities
+      </div>
+
+      <div class="sidebar-section">World</div>
+      <div class="nav-item" onclick="showPage('maps')" id="nav-maps">
+        <span class="icon">🗺</span> Maps
+      </div>
+      <div class="nav-item" onclick="showPage('keyitems')" id="nav-keyitems">
+        <span class="icon">🔑</span> Key Items
+      </div>
+      <div class="nav-item" onclick="showPage('bazaar')" id="nav-bazaar">
+        <span class="icon">🏪</span> Bazaar
+      </div>
+      <div class="nav-item" onclick="showPage('bestiary')" id="nav-bestiary">
+        <span class="icon">📚</span> Bestiary
+      </div>
+      <div class="nav-item" onclick="showPage('skypiratesden')" id="nav-skypiratesden">
+        <span class="icon">🏴‍☠️</span> Sky Pirate's Den
+      </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="content" id="content">
+
+      <!-- HOME -->
+      <div id="page-home">
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-icon">⚔</div>
+          <h2>Load Your Save</h2>
+          <p>Drop your FFXII IZJS save file here, or click to browse</p>
+          <div class="dropzone-formats">
+            <span class="format-badge">.pws</span>
+            <span class="format-badge">.max</span>
+            <span class="format-badge">.cbs</span>
+            <span class="format-badge">.psu</span>
+            <span class="format-badge">RAW</span>
+          </div>
+        </div>
+        <input type="file" id="fileInput" class="hidden" accept=".pws,.max,.cbs,.psu,.bin,.raw">
+
+        <div class="welcome-grid">
+          <div class="feature-card"><div class="icon">📜</div><h3>General Editor</h3><p>Edit Gil, Clan Points, Game Time, Weak Mode, Espers, and Teleport destinations</p></div>
+          <div class="feature-card"><div class="icon">🗡</div><h3>Character Stats</h3><p>Full stats editor: Level, EXP, HP, MP, Strength, Speed, Job assignment and equipment</p></div>
+          <div class="feature-card"><div class="icon">📋</div><h3>License Board</h3><p>Complete License Board editor for all 12 Zodiac Jobs across all characters</p></div>
+          <div class="feature-card"><div class="icon">🔮</div><h3>Gambit Editor</h3><p>Edit gambits for all characters including guests and espers</p></div>
+          <div class="feature-card"><div class="icon">✨</div><h3>Status Effects</h3><p>~150 status effects: natural, temporary, and permanent effects editor</p></div>
+          <div class="feature-card"><div class="icon">🛡</div><h3>Equipment</h3><p>Add/remove any weapons, armor, and accessories from your inventory</p></div>
+          <div class="feature-card"><div class="icon">🧪</div><h3>Items & Loot</h3><p>Edit potions, elixirs, motes, loot, and all consumable items</p></div>
+          <div class="feature-card"><div class="icon">🏪</div><h3>Bazaar</h3><p>Activate any Bazaar item or reset history for already-purchased goods</p></div>
+        </div>
+      </div>
+
+      <!-- GENERAL -->
+      <div id="page-general" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">GENERAL EDITOR</span>
+          <button class="btn btn-success" onclick="saveChanges()">💾 Apply Changes</button>
+        </div>
+        <div style="padding: 20px 0;">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Gil & Points</span></div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="form-group"><label>Gil</label><input type="number" id="edit-gil" min="0" max="9999999" value="0"></div>
+                <div class="form-group"><label>Clan Points</label><input type="number" id="edit-clanpts" min="0" max="9999999" value="0"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Game Time</span></div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="form-group"><label>Hours</label><input type="number" id="edit-hours" min="0" max="999" value="0"></div>
+                <div class="form-group"><label>Minutes</label><input type="number" id="edit-mins" min="0" max="59" value="0"></div>
+                <div class="form-group"><label>Seconds</label><input type="number" id="edit-secs" min="0" max="59" value="0"></div>
+              </div>
+              <p style="font-size:13px; color: var(--text-dim); margin-top:10px;">ℹ Useful for changing the weather in Giza Plains (day/night cycle depends on game time)</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Mode & Features</span></div>
+            <div class="panel-body">
+              <div class="toggle-row">
+                <div><div class="toggle-label">Weak Mode</div><div class="toggle-desc">When active, no EXP is gained for defeating foes</div></div>
+                <div class="toggle" id="toggle-weak" onclick="this.classList.toggle('on')"></div>
+              </div>
+              <div class="toggle-row">
+                <div><div class="toggle-label">All Gambits Active</div><div class="toggle-desc">Unlock all gambits for all characters</div></div>
+                <div class="toggle" id="toggle-gambits" onclick="this.classList.toggle('on')"></div>
+              </div>
+              <div class="toggle-row">
+                <div><div class="toggle-label">All Teleport Crystals</div><div class="toggle-desc">Activate all teleport destinations on the map</div></div>
+                <div class="toggle" id="toggle-teleports" onclick="this.classList.toggle('on')"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Espers Obtained</span>
+              <div class="btn-group">
+                <button class="btn btn-primary" onclick="setAllEspers(true)">Activate All</button>
+                <button class="btn btn-danger"  onclick="setAllEspers(false)">Clear All</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="esper-grid" id="esper-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARACTERS -->
+      <div id="page-characters" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">CHARACTER EDITOR</span>
+          <button class="btn btn-success" onclick="saveChanges()">💾 Apply Changes</button>
+        </div>
+        <div style="padding: 20px 0;">
+          <div class="character-tabs" id="char-tabs"></div>
+          <div id="char-editor"></div>
+        </div>
+      </div>
+
+      <!-- PARTY -->
+      <div id="page-party" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">PARTY EDITOR</span>
+          <button class="btn btn-success" onclick="saveChanges()">💾 Apply Changes</button>
+        </div>
+        <div style="padding: 20px 0;">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Active Party (up to 3)</span></div>
+            <div class="panel-body">
+              <div class="form-grid" id="party-slots"></div>
+              <p style="font-size:13px; color:var(--text-dim); margin-top:16px;">ℹ Changes take effect when you change or re-enter your current area in-game</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LICENSE BOARD -->
+      <div id="page-licenses" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">LICENSE BOARD</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="setAllLicenses(true)">Unlock All</button>
+            <button class="btn btn-danger"  onclick="setAllLicenses(false)">Reset All</button>
+            <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
+          </div>
+        </div>
+        <div style="padding: 20px 0;">
+          <div class="character-tabs" id="lic-char-tabs"></div>
+          <div class="job-tabs" id="lic-job-tabs"></div>
+          <div class="license-grid" id="license-grid"></div>
+        </div>
+      </div>
+
+      <!-- GAMBITS -->
+      <div id="page-gambits" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">GAMBIT EDITOR</span>
+          <button class="btn btn-success" onclick="saveChanges()">💾 Apply Changes</button>
+        </div>
+        <div style="padding: 20px 0;">
+          <div class="character-tabs" id="gam-char-tabs"></div>
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Gambit Slots</span></div>
+            <div class="panel-body" id="gambit-slots-ui"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATUS EFFECTS -->
+      <div id="page-effects" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">STATUS EFFECTS EDITOR</span>
+          <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
+        </div>
+        <div style="padding: 20px 0;">
+          <div class="character-tabs" id="eff-char-tabs"></div>
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Permanent Effects</span>
+              <div class="btn-group">
+                <button class="btn btn-primary" onclick="setAllEffects(true)">All On</button>
+                <button class="btn btn-danger"  onclick="setAllEffects(false)">All Off</button>
+              </div>
+            </div>
+            <div class="panel-body" id="effects-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EQUIPMENT -->
+      <div id="page-equipment" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">EQUIPMENT INVENTORY</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="addAllEquipment()">Add All Items</button>
+            <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
+          </div>
+        </div>
+        <div style="padding: 20px 0;" id="equipment-ui"></div>
+      </div>
+
+      <!-- ITEMS -->
+      <div id="page-items" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">ITEM INVENTORY</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="maxAllItems()">Max All</button>
+            <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
+          </div>
+        </div>
+        <div style="padding: 20px 0;" id="items-ui"></div>
+      </div>
+
+      <!-- LOOT -->
+      <div id="page-loot" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">LOOT INVENTORY</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="maxAllLoot()">Max All</button>
+            <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
+          </div>
+        </div>
+        <div style="padding: 20px 0;" id="loot-ui"></div>
+      </div>
+
+      <!-- ABILITIES -->
+      <div id="page-abilities" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">ABILITIES</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="setAllAbilities(true)">Unlock All</button>
+            <button class="btn btn-danger"  onclick="setAllAbilities(false)">Reset All</button>
+            <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
+          </div>
+        </div>
+        <div style="padding: 20px 0;" id="abilities-ui"></div>
+      </div>
+
+      <!-- MAPS -->
+      <div id="page-maps" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">MAP EDITOR</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="setAllMaps(true)">Discover All</button>
+            <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
+          </div>
+        </div>
+        <div style="padding: 20px 0;" id="maps-ui"></div>
+      </div>
+
+      <!-- KEY ITEMS -->
+      <div id="page-keyitems" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">KEY ITEMS</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="setAllKeyItems(true)">Get All</button>
+            <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
+          </div>
+        </div>
+        <div style="padding: 20px 0;" id="keyitems-ui"></div>
+      </div>
+
+      <!-- BAZAAR -->
+      <div id="page-bazaar" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">BAZAAR GOODS</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="setAllBazaar(true)">Unlock All</button>
+            <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
+          </div>
+        </div>
+        <div style="padding: 20px 0;" id="bazaar-ui"></div>
+      </div>
+
+      <!-- BESTIARY -->
+      <div id="page-bestiary" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">BESTIARY</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="setAllBestiary(true)">Complete All</button>
+            <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
+          </div>
+        </div>
+        <div style="padding: 20px 0;" id="bestiary-ui"></div>
+      </div>
+
+      <!-- SKY PIRATE'S DEN -->
+      <div id="page-skypiratesden" class="hidden">
+        <div class="action-bar">
+          <span class="action-bar-title">SKY PIRATE'S DEN</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="setAllDen(true)">Unlock All</button>
+            <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
+          </div>
+        </div>
+        <div style="padding: 20px 0;" id="den-ui"></div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+
+  <div class="notification" id="notification"></div>
+
+</div><!-- /app -->
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

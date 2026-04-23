@@ -1,0 +1,247 @@
+import { OFF } from './offsets.js';
+import { readU8, readU16, readI32, readU32, writeU8, writeU16, writeI32, charBase, detectAndExtract } from './binary.js';
+import { state, setSaveData, saveData, saveFormat, saveOriginal, saveFilename } from './state.js';
+import {
+  MAIN_CHARS, ESPERS, LICENSES, CONSUMABLE_ITEMS,
+  EQUIPMENT_WEAPONS, EQUIPMENT_ARMOR, EQUIPMENT_ACCESSORIES,
+  LOOT_ITEMS, BESTIARY_ENTRIES, SKY_PIRATES_DEN, STATUS_EFFECTS,
+} from './data.js';
+import { notify, showPage } from './render.js';
+
+// ============================================================
+// FILE LOADING
+// ============================================================
+
+export function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropzone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) processFile(file);
+}
+
+export function loadFile(input) {
+  const file = input.files[0];
+  if (file) processFile(file);
+}
+
+export function processFile(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const rawBytes = new Uint8Array(e.target.result);
+    const ext = '.' + file.name.split('.').pop().toLowerCase();
+    const parsed = detectAndExtract(rawBytes, ext);
+
+    setSaveData(parsed.data, parsed.format, parsed.original, file.name);
+
+    if (parsed.data.length < 0x8000) {
+      notify('File too small — may not be a valid FFXII IZJS save.', 'error');
+      return;
+    }
+
+    readSaveIntoState();
+
+    document.getElementById('statusDot').classList.add('loaded');
+    document.getElementById('statusText').textContent =
+      `${file.name} (${parsed.format.toUpperCase()}) — ${(parsed.data.length / 1024).toFixed(1)} KB`;
+    notify('Save loaded! All values read from file.', 'success');
+    showPage('general');
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+// ============================================================
+// READ SAVE → STATE
+// ============================================================
+
+export function readSaveIntoState() {
+  const buf = saveData;
+
+  state.gil     = readU32(buf, OFF.GIL);
+  state.clanPts = readU32(buf, OFF.CLAN_POINTS);
+
+  const gt      = readI32(buf, OFF.GAME_TIME);
+  state.hours   = Math.floor(gt / 360000);
+  state.mins    = Math.floor((gt % 360000) / 6000);
+  state.secs    = Math.floor((gt % 6000) / 100);
+
+  const weakByte = readU8(buf, OFF.WEAKMODE);
+  state.weakMode = (weakByte & 0x40) !== 0;
+
+  // Espers stored as bits starting at bit 18 of QCKNG_AND_ESPERS
+  const esperBits = readI32(buf, OFF.QCKNG_AND_ESPERS);
+  state.espers = ESPERS.map((_, i) => ((esperBits >>> (18 + i)) & 1) === 1);
+
+  MAIN_CHARS.forEach((_, ci) => {
+    const base = charBase(ci);
+    const ch   = state.chars[ci];
+
+    ch.maxHp       = readI32(buf, base + OFF.CHAR_MAX_HP);
+    ch.maxMp       = readI32(buf, base + OFF.CHAR_MAX_MP);
+    ch.strength    = readU8(buf,  base + OFF.CHAR_STRENGTH);
+    ch.magPwr      = readU8(buf,  base + OFF.CHAR_MAGPWR);
+    ch.vitality    = readU8(buf,  base + OFF.CHAR_VITALITY);
+    ch.speed       = readU8(buf,  base + OFF.CHAR_SPEED);
+    ch.exp         = readI32(buf, base + OFF.CHAR_EXP);
+    ch.lp          = readI32(buf, base + OFF.CHAR_LP);
+    ch.level       = readU8(buf,  base + OFF.CHAR_LEVEL);
+    ch.job         = readU8(buf,  base + OFF.CHAR_JOB);
+    ch.gambitSlots = readU8(buf,  base + OFF.CHAR_GAMBIT_COUNT);
+
+    for (let li = 0; li < LICENSES.length; li++) {
+      const byteIdx = Math.floor(li / 8);
+      const bitIdx  = li % 8;
+      ch.licenses[li] = ((readU8(buf, base + OFF.CHAR_LB + byteIdx) >> bitIdx) & 1) === 1;
+    }
+
+    for (let ei = 0; ei < Math.min(STATUS_EFFECTS.length, 96); ei++) {
+      const byteIdx = Math.floor(ei / 8);
+      const bitIdx  = ei % 8;
+      if (byteIdx < 12) {
+        ch.effects[ei] = ((readU8(buf, base + OFF.CHAR_PRMNT_EFFECTS + byteIdx) >> bitIdx) & 1) === 1;
+      }
+    }
+  });
+
+  CONSUMABLE_ITEMS.forEach((item, i) => { state.items[item]     = readU8(buf, OFF.CITEM_QNTY_ARRAY  + i); });
+  LOOT_ITEMS.forEach((item, i)        => { state.loot[item]      = readU8(buf, OFF.LOOT_QNTY_ARRAY   + i); });
+  EQUIPMENT_WEAPONS.forEach((item, i) => { state.equipment[item] = readU8(buf, OFF.WEAPON_QNTY_ARRAY + i); });
+  EQUIPMENT_ARMOR.forEach((item, i)   => { state.equipment[item] = readU8(buf, OFF.ARMOR_QNTY_ARRAY  + i); });
+  EQUIPMENT_ACCESSORIES.forEach((item, i) => { state.equipment[item] = readU8(buf, OFF.ACSRY_QNTY_ARRAY + i); });
+
+  BESTIARY_ENTRIES.forEach((_, i) => {
+    state.bestiary[i] = ((readU8(buf, OFF.BESTIARY + Math.floor(i / 8)) >> (i % 8)) & 1) === 1;
+  });
+
+  const denBits = readI32(buf, OFF.SKY_PIRATES_DEN);
+  state.skyPiratesDen = SKY_PIRATES_DEN.map((_, i) => ((denBits >>> i) & 1) === 1);
+
+  // Sync general-page DOM inputs
+  document.getElementById('edit-gil').value    = state.gil;
+  document.getElementById('edit-clanpts').value = state.clanPts;
+  document.getElementById('edit-hours').value  = state.hours;
+  document.getElementById('edit-mins').value   = state.mins;
+  document.getElementById('edit-secs').value   = state.secs;
+  document.getElementById('toggle-weak').classList.toggle('on', state.weakMode);
+}
+
+// ============================================================
+// WRITE STATE → SAVE BUFFER + DOWNLOAD
+// ============================================================
+
+export function saveChanges() {
+  // Pull latest values from the General page DOM
+  state.gil          = Math.min(99999999, Math.max(0, +document.getElementById('edit-gil')?.value     || 0));
+  state.clanPts      = Math.min(99999999, Math.max(0, +document.getElementById('edit-clanpts')?.value || 0));
+  state.hours        = +document.getElementById('edit-hours')?.value || 0;
+  state.mins         = Math.min(59, +document.getElementById('edit-mins')?.value || 0);
+  state.secs         = Math.min(59, +document.getElementById('edit-secs')?.value || 0);
+  state.weakMode     = document.getElementById('toggle-weak')?.classList.contains('on')      || false;
+  state.allTeleports = document.getElementById('toggle-teleports')?.classList.contains('on') || false;
+
+  if (!saveData) {
+    notify('No save file loaded — please open a save file first.', 'error');
+    return;
+  }
+
+  const buf = saveData;
+
+  writeI32(buf, OFF.GIL,        state.gil);
+  writeI32(buf, OFF.CLAN_POINTS, state.clanPts);
+
+  const gt = ((state.hours * 3600) + (state.mins * 60) + state.secs) * 100;
+  writeI32(buf, OFF.GAME_TIME,      gt);
+  writeI32(buf, OFF.GAME_TIME_SYNC, gt);
+
+  let weakByte = readU8(buf, OFF.WEAKMODE);
+  weakByte = state.weakMode ? (weakByte | 0x40) : (weakByte & ~0x40);
+  writeU8(buf, OFF.WEAKMODE, weakByte);
+
+  if (document.getElementById('toggle-gambits')?.classList.contains('on')) {
+    writeU16(buf, OFF.BATTLE_MENU, readU16(buf, OFF.BATTLE_MENU) | 0x1ff);
+  }
+
+  let esperBits = readI32(buf, OFF.QCKNG_AND_ESPERS);
+  state.espers.forEach((on, i) => {
+    const bit = 1 << (18 + i);
+    esperBits = on ? (esperBits | bit) : (esperBits & ~bit);
+  });
+  writeI32(buf, OFF.QCKNG_AND_ESPERS, esperBits);
+
+  MAIN_CHARS.forEach((_, ci) => {
+    const base = charBase(ci);
+    const ch   = state.chars[ci];
+
+    writeI32(buf, base + OFF.CHAR_MAX_HP,      Math.min(99999, Math.max(1,  ch.maxHp)));
+    writeI32(buf, base + OFF.CHAR_MAX_MP,      Math.min(9999,  Math.max(0,  ch.maxMp)));
+    writeU8(buf,  base + OFF.CHAR_STRENGTH,    Math.min(99,    Math.max(0,  ch.strength)));
+    writeU8(buf,  base + OFF.CHAR_MAGPWR,      Math.min(99,    Math.max(0,  ch.magPwr)));
+    writeU8(buf,  base + OFF.CHAR_VITALITY,    Math.min(99,    Math.max(0,  ch.vitality)));
+    writeU8(buf,  base + OFF.CHAR_SPEED,       Math.min(99,    Math.max(0,  ch.speed)));
+    writeI32(buf, base + OFF.CHAR_EXP,         Math.min(99999999, Math.max(0, ch.exp)));
+    writeI32(buf, base + OFF.CHAR_LP,          Math.min(99999, Math.max(0,  ch.lp)));
+    writeU8(buf,  base + OFF.CHAR_LEVEL,       Math.min(99,    Math.max(1,  ch.level)));
+    writeU8(buf,  base + OFF.CHAR_JOB,         ch.job);
+    writeU8(buf,  base + OFF.CHAR_GAMBIT_COUNT, Math.min(12,   Math.max(1,  ch.gambitSlots)));
+
+    for (let li = 0; li < LICENSES.length; li++) {
+      const byteIdx = Math.floor(li / 8);
+      const bitIdx  = li % 8;
+      if (byteIdx < 45) {
+        let b = readU8(buf, base + OFF.CHAR_LB + byteIdx);
+        b = ch.licenses[li] ? (b | (1 << bitIdx)) : (b & ~(1 << bitIdx));
+        writeU8(buf, base + OFF.CHAR_LB + byteIdx, b);
+      }
+    }
+
+    for (let ei = 0; ei < Math.min(ch.effects.length, 96); ei++) {
+      const byteIdx = Math.floor(ei / 8);
+      const bitIdx  = ei % 8;
+      if (byteIdx < 12) {
+        let b = readU8(buf, base + OFF.CHAR_PRMNT_EFFECTS + byteIdx);
+        b = ch.effects[ei] ? (b | (1 << bitIdx)) : (b & ~(1 << bitIdx));
+        writeU8(buf, base + OFF.CHAR_PRMNT_EFFECTS + byteIdx, b);
+      }
+    }
+  });
+
+  CONSUMABLE_ITEMS.forEach((item, i) => { writeU8(buf, OFF.CITEM_QNTY_ARRAY  + i, Math.min(99, Math.max(0, state.items[item]     || 0))); });
+  LOOT_ITEMS.forEach((item, i)        => { writeU8(buf, OFF.LOOT_QNTY_ARRAY   + i, Math.min(99, Math.max(0, state.loot[item]      || 0))); });
+  EQUIPMENT_WEAPONS.forEach((item, i) => { writeU8(buf, OFF.WEAPON_QNTY_ARRAY + i, Math.min(99, Math.max(0, state.equipment[item] || 0))); });
+  EQUIPMENT_ARMOR.forEach((item, i)   => { writeU8(buf, OFF.ARMOR_QNTY_ARRAY  + i, Math.min(99, Math.max(0, state.equipment[item] || 0))); });
+  EQUIPMENT_ACCESSORIES.forEach((item, i) => { writeU8(buf, OFF.ACSRY_QNTY_ARRAY + i, Math.min(99, Math.max(0, state.equipment[item] || 0))); });
+
+  BESTIARY_ENTRIES.forEach((_, i) => {
+    const b = Math.floor(i / 8), bit = i % 8;
+    let byteVal = readU8(buf, OFF.BESTIARY + b);
+    byteVal = state.bestiary[i] ? (byteVal | (1 << bit)) : (byteVal & ~(1 << bit));
+    writeU8(buf, OFF.BESTIARY + b, byteVal);
+  });
+
+  let denBits = 0;
+  state.skyPiratesDen.forEach((on, i) => { if (on) denBits |= (1 << i); });
+  writeI32(buf, OFF.SKY_PIRATES_DEN, denBits);
+
+  downloadSave();
+}
+
+function downloadSave() {
+  let outputBytes;
+  if (saveFormat === 'psu' && saveOriginal) {
+    outputBytes = new Uint8Array(saveOriginal);
+    outputBytes.set(saveData, 1024);
+  } else {
+    outputBytes = new Uint8Array(saveData);
+  }
+
+  const ext     = saveFilename ? saveFilename.split('.').pop() : 'psu';
+  const outName = (saveFilename || 'save').replace(/\.[^.]+$/, '') + '_edited.' + ext;
+
+  const blob = new Blob([outputBytes], { type: 'application/octet-stream' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = outName;
+  a.click();
+  URL.revokeObjectURL(url);
+  notify(`Save written and downloaded as ${outName}`, 'success');
+}
