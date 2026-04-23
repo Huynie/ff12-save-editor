@@ -1,6 +1,6 @@
 import { state } from './state.js';
 import {
-  MAIN_CHARS, CHARACTERS, JOBS, ESPERS, LICENSES,
+  MAIN_CHARS, CHARACTERS, JOBS, ESPERS, LICENSES, DEFAULT_LICENSES,
   EQUIPMENT_WEAPONS, EQUIPMENT_ARMOR, EQUIPMENT_ACCESSORIES,
   CONSUMABLE_ITEMS, LOOT_ITEMS, ABILITIES, STATUS_EFFECTS,
   MAPS, KEY_ITEMS, BAZAAR_GOODS, BESTIARY_ENTRIES, SKY_PIRATES_DEN,
@@ -191,7 +191,15 @@ export function toggleLicense(idx) {
 }
 
 export function setAllLicenses(val) {
-  state.chars[licCurrentChar].licenses.fill(val);
+  const ch = state.chars[licCurrentChar];
+  ch.licenses.fill(val);
+  if (!val) {
+    const defaults = DEFAULT_LICENSES[licCurrentChar] || [];
+    defaults.forEach(bitIdx => {
+      const li = LICENSES.findIndex(l => l.bitIndex === bitIdx);
+      if (li !== -1) ch.licenses[li] = true;
+    });
+  }
   renderLicenses();
 }
 

@@ -6,6 +6,16 @@ export const CHARACTERS = [
 
 export const MAIN_CHARS = ['Vaan','Ashe','Fran','Balthier','Basch','Penelo'];
 
+// Default starting license bitIndices per character (matches MAIN_CHARS order)
+export const DEFAULT_LICENSES = [
+  [90, 137, 276],           // Vaan:     Daggers 1, Light Armor 1, Steal
+  [32, 126, 277, 182],      // Ashe:     Swords 1, Heavy Armor 1, Libra, White Magick 1
+  [66, 149, 276, 182, 190], // Fran:     Bows 1, Mystic Armor 1, Steal, White Magick 1, Black Magick 1
+  [77, 137, 276, 278],      // Balthier: Guns 1, Light Armor 1, Steal, First Aid
+  [32, 126, 277, 278],      // Basch:    Swords 1, Heavy Armor 1, Libra, First Aid
+  [90, 137, 182],           // Penelo:   Daggers 1, Light Armor 1, White Magick 1
+];
+
 export const JOBS = [
   'White Mage','Uhlan','Machinist','Red Mage','Knight','Monk',
   'Time Mage','Foebreaker','Archer','Black Mage','Bushi','Shikari'

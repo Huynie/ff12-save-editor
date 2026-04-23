@@ -51,6 +51,10 @@ Object.assign(window, {
   state,
 });
 
+// Prevent the browser from navigating away when a file is dropped outside the dropzone
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop',     e => e.preventDefault());
+
 // Wire up drag-and-drop on the dropzone
 document.addEventListener('DOMContentLoaded', () => {
   showPage('home');
