@@ -21,7 +21,7 @@ export function showPage(page) {
     general:      renderEspers,
     characters:   renderCharacters,
     party:        renderParty,
-    licenses:     renderLicenses,
+    licenses:     () => { licCurrentJob = state.chars[licCurrentChar].job; renderLicenses(); },
     gambits:      renderGambits,
     effects:      renderEffects,
     equipment:    renderEquipment,
@@ -54,6 +54,7 @@ export function notify(msg, type = '') {
 // ============================================================
 
 let licCurrentChar = 0, licCurrentJob = 0;
+let licRefundLP = false, licSpendLP = false;
 let charCurrentChar = 0, gamCurrentChar = 0, effCurrentChar = 0;
 
 function renderCharacterTabs(containerId, onClickFn, currentIdx) {
@@ -167,7 +168,15 @@ export function renderLicenses() {
     `<div class="job-tab ${i === licCurrentJob ? 'active' : ''}" onclick="selectLicJob(${i})">${j}</div>`
   ).join('');
 
-  const char     = state.chars[licCurrentChar];
+  const char = state.chars[licCurrentChar];
+  const lpEl = document.getElementById('lic-lp-display');
+  if (licRefundLP || licSpendLP) {
+    lpEl.textContent = `${char.name.toUpperCase()} — ${char.lp} LP`;
+    lpEl.style.display = '';
+  } else {
+    lpEl.style.display = 'none';
+  }
+
   const filtered = LICENSES.filter(l => l.jobs.includes(licCurrentJob));
 
   document.getElementById('license-grid').innerHTML = filtered.map(lic => {
@@ -182,16 +191,29 @@ export function renderLicenses() {
   }).join('');
 }
 
-export function selectLicChar(i) { licCurrentChar = i; renderLicenses(); }
+export function selectLicChar(i) { licCurrentChar = i; licCurrentJob = state.chars[i].job; renderLicenses(); }
 export function selectLicJob(i)  { licCurrentJob  = i; renderLicenses(); }
 
 export function toggleLicense(idx) {
-  state.chars[licCurrentChar].licenses[idx] = !state.chars[licCurrentChar].licenses[idx];
+  const ch  = state.chars[licCurrentChar];
+  const lic = LICENSES[idx];
+  const enabling = !ch.licenses[idx];
+  if (enabling && licSpendLP) {
+    if (ch.lp < lic.lp) { notify(`Not enough LP (need ${lic.lp}, have ${ch.lp})`, 'error'); return; }
+    ch.lp -= lic.lp;
+  } else if (!enabling && licSpendLP) {
+    ch.lp = Math.min(99999, ch.lp + lic.lp);
+  }
+  ch.licenses[idx] = enabling;
   renderLicenses();
 }
 
 export function setAllLicenses(val) {
   const ch = state.chars[licCurrentChar];
+  if (!val && licRefundLP) {
+    const refund = ch.licenses.reduce((sum, on, i) => on ? sum + LICENSES[i].lp : sum, 0);
+    ch.lp = Math.min(99999, ch.lp + refund);
+  }
   ch.licenses.fill(val);
   if (!val) {
     const defaults = DEFAULT_LICENSES[licCurrentChar] || [];
@@ -200,6 +222,18 @@ export function setAllLicenses(val) {
       if (li !== -1) ch.licenses[li] = true;
     });
   }
+  renderLicenses();
+}
+
+export function toggleLicLPRefund() {
+  licRefundLP = !licRefundLP;
+  document.getElementById('toggle-lp-refund').classList.toggle('on', licRefundLP);
+  renderLicenses();
+}
+
+export function toggleLicLPSpend() {
+  licSpendLP = !licSpendLP;
+  document.getElementById('toggle-lp-spend').classList.toggle('on', licSpendLP);
   renderLicenses();
 }
 

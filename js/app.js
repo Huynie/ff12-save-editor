@@ -4,6 +4,7 @@ import { showPage, notify,
   renderCharacters, selectChar,
   renderParty,
   renderLicenses, selectLicChar, selectLicJob, toggleLicense, setAllLicenses,
+  toggleLicLPRefund, toggleLicLPSpend,
   renderGambits, selectGamChar, toggleGambitSlot,
   renderEffects, selectEffChar, toggleEffect, setAllEffects,
   renderEquipment, addAllEquipment,
@@ -28,6 +29,7 @@ Object.assign(window, {
   selectChar,
   // licenses
   selectLicChar, selectLicJob, toggleLicense, setAllLicenses,
+  toggleLicLPRefund, toggleLicLPSpend,
   // gambits
   selectGamChar, toggleGambitSlot,
   // effects

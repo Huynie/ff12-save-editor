@@ -212,8 +212,17 @@
       <div id="page-licenses" class="hidden">
         <div class="action-bar">
           <span class="action-bar-title">LICENSE BOARD</span>
-          <div class="btn-group">
-            <button class="btn btn-primary" onclick="setAllLicenses(true)">Unlock All</button>
+          <span id="lic-lp-display" style="display:none;font-family:'Cinzel',serif;font-size:13px;color:var(--gold);letter-spacing:1px;"></span>
+          <div class="btn-group" style="align-items:center;">
+            <div class="lic-toggle-row" onclick="toggleLicLPRefund()" style="display:flex;align-items:center;gap:7px;cursor:pointer;">
+              <div class="toggle" id="toggle-lp-refund"></div>
+              <span style="font-size:11px;color:var(--text-dim);font-family:'Cinzel',serif;letter-spacing:1px;white-space:nowrap;">REFUND LP ON RESET</span>
+            </div>
+            <div class="lic-toggle-row" onclick="toggleLicLPSpend()" style="display:flex;align-items:center;gap:7px;cursor:pointer;margin-left:8px;">
+              <div class="toggle" id="toggle-lp-spend"></div>
+              <span style="font-size:11px;color:var(--text-dim);font-family:'Cinzel',serif;letter-spacing:1px;white-space:nowrap;">SPEND LP</span>
+            </div>
+            <button class="btn btn-primary" onclick="setAllLicenses(true)" style="margin-left:8px;">Unlock All</button>
             <button class="btn btn-danger"  onclick="setAllLicenses(false)">Reset All</button>
             <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
           </div>
