@@ -17,7 +17,7 @@ import { showPage, notify,
   renderBestiary, toggleBestiary, setAllBestiary,
   renderDen, toggleDen, setAllDen,
 } from './render.js';
-import { saveChanges, handleDrop, loadFile } from './save.js';
+import { saveChanges, handleDrop, loadFile, restoreFromSession } from './save.js';
 
 // Expose functions called from inline onclick handlers in HTML templates
 Object.assign(window, {
@@ -59,7 +59,7 @@ document.addEventListener('drop',     e => e.preventDefault());
 
 // Wire up drag-and-drop on the dropzone
 document.addEventListener('DOMContentLoaded', () => {
-  showPage('home');
+  if (!restoreFromSession()) showPage('home');
 
   const dz = document.getElementById('dropzone');
   dz.addEventListener('dragover',  e => { e.preventDefault(); dz.classList.add('drag-over'); });

@@ -9,6 +9,67 @@ import {
 import { notify, showPage } from './render.js';
 
 // ============================================================
+// SESSION STORAGE
+// ============================================================
+
+function uint8ToBase64(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+}
+
+function base64ToUint8(b64) {
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function persistToSession(data, format, original, filename) {
+  try {
+    sessionStorage.setItem('ff12_format',   format);
+    sessionStorage.setItem('ff12_filename', filename);
+    sessionStorage.setItem('ff12_data',     uint8ToBase64(data));
+    if (original && original !== data) {
+      sessionStorage.setItem('ff12_original', uint8ToBase64(original));
+    } else {
+      sessionStorage.removeItem('ff12_original');
+    }
+  } catch (e) {
+    // quota exceeded — skip silently
+  }
+}
+
+export function restoreFromSession() {
+  const storedData = sessionStorage.getItem('ff12_data');
+  if (!storedData) return;
+  try {
+    const format   = sessionStorage.getItem('ff12_format')   || 'raw';
+    const filename = sessionStorage.getItem('ff12_filename') || 'save';
+    const data     = base64ToUint8(storedData);
+    const origB64  = sessionStorage.getItem('ff12_original');
+    const original = origB64 ? base64ToUint8(origB64) : data;
+
+    if (data.length < 0x8000) return;
+
+    setSaveData(data, format, original, filename);
+    readSaveIntoState();
+
+    document.getElementById('statusDot').classList.add('loaded');
+    document.getElementById('statusText').textContent =
+      `${filename} (${format.toUpperCase()}) — ${(data.length / 1024).toFixed(1)} KB`;
+    notify('Session restored.', 'success');
+    showPage('general');
+    return true;
+  } catch (e) {
+    sessionStorage.removeItem('ff12_data');
+    sessionStorage.removeItem('ff12_original');
+    sessionStorage.removeItem('ff12_format');
+    sessionStorage.removeItem('ff12_filename');
+  }
+}
+
+// ============================================================
 // FILE LOADING
 // ============================================================
 
@@ -38,6 +99,7 @@ export function processFile(file) {
       return;
     }
 
+    persistToSession(parsed.data, parsed.format, parsed.original, file.name);
     readSaveIntoState();
 
     document.getElementById('statusDot').classList.add('loaded');
