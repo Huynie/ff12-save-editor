@@ -1,10 +1,14 @@
 import { state } from './state.js';
 import {
-  MAIN_CHARS, CHARACTERS, JOBS, ESPERS, LICENSES, DEFAULT_LICENSES,
+  MAIN_CHARS, CHARACTERS, JOBS, ESPERS, LICENSES, DEFAULT_LICENSES, BOARD_LAYOUTS, AOZ_WEAPON_ALIASES,
   EQUIPMENT_WEAPONS, EQUIPMENT_ARMOR, EQUIPMENT_ACCESSORIES,
   CONSUMABLE_ITEMS, LOOT_ITEMS, ABILITIES, STATUS_EFFECTS,
   MAPS, KEY_ITEMS, BAZAAR_GOODS, BESTIARY_ENTRIES, SKY_PIRATES_DEN,
 } from './data.js';
+
+// License name → LICENSES index (built once at load)
+const licNameToIdx = new Map();
+LICENSES.forEach((lic, i) => { if (!licNameToIdx.has(lic.name)) licNameToIdx.set(lic.name, i); });
 
 // ============================================================
 // NAVIGATION
@@ -177,18 +181,53 @@ export function renderLicenses() {
     lpEl.style.display = 'none';
   }
 
-  const filtered = LICENSES.filter(l => l.jobs.includes(licCurrentJob));
+  const board = BOARD_LAYOUTS[licCurrentJob];
+  if (!board) { document.getElementById('license-grid').innerHTML = ''; return; }
 
-  document.getElementById('license-grid').innerHTML = filtered.map(lic => {
-    const idx = LICENSES.indexOf(lic);
-    return `
-      <div class="license-item ${char.licenses[idx] ? 'active' : ''}" onclick="toggleLicense(${idx})">
-        <div class="license-check">${char.licenses[idx] ? '✓' : ''}</div>
-        <span>${lic.name}</span>
-        <span class="license-lp">${lic.lp}LP</span>
-      </div>
-    `;
-  }).join('');
+  let html = '<table class="lic-table"><tbody>';
+  for (const row of board) {
+    html += '<tr>';
+    for (const cellName of row) {
+      if (!cellName) {
+        html += '<td class="lic-cell lic-empty"></td>';
+      } else {
+        // Resolve AoZ board cell name → IZJS license name via alias map
+        const izjsName = AOZ_WEAPON_ALIASES[cellName] ?? cellName;
+        const aozName  = izjsName !== cellName ? cellName : null;
+        const idx = licNameToIdx.get(izjsName);
+        if (idx === undefined) {
+          html += `<td class="lic-cell lic-special"><div class="lic-cname">${izjsName}</div></td>`;
+        } else {
+          const lic  = LICENSES[idx];
+          const on   = char.licenses[idx];
+          const safeName = izjsName.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+          const safeAoz  = aozName ? aozName.replace(/\\/g,'\\\\').replace(/'/g,"\\'") : '';
+          const nameCell = aozName
+            ? `<div class="lic-cname">${izjsName}</div><div class="lic-aoz">${aozName}</div>`
+            : `<div class="lic-cname">${izjsName}</div>`;
+          html += `<td class="lic-cell ${on ? 'lic-on' : 'lic-off'}" onclick="toggleLicense(${idx})" onmouseenter="showLicTooltip(event,'${safeName}',${lic.lp},'${safeAoz}')" onmouseleave="hideLicTooltip()">${nameCell}<div class="lic-clp">${lic.lp}</div></td>`;
+        }
+      }
+    }
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+
+  document.getElementById('license-grid').innerHTML = html;
+}
+
+export function showLicTooltip(e, name, lp, aozName = '') {
+  const tip = document.getElementById('lic-tooltip');
+  const aozLine = aozName ? `<br><span class="tip-aoz">AoZ: ${aozName}</span>` : '';
+  tip.innerHTML = `<strong>${name}</strong>${aozLine}<br>${lp} LP`;
+  tip.style.display = 'block';
+  const x = e.clientX + 14, y = e.clientY + 14;
+  tip.style.left = (x + tip.offsetWidth > window.innerWidth ? e.clientX - tip.offsetWidth - 8 : x) + 'px';
+  tip.style.top  = y + 'px';
+}
+
+export function hideLicTooltip() {
+  document.getElementById('lic-tooltip').style.display = 'none';
 }
 
 export function selectLicChar(i) { licCurrentChar = i; licCurrentJob = state.chars[i].job; renderLicenses(); }

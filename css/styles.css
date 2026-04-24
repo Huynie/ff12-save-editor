@@ -420,58 +420,137 @@ select option { background: var(--bg3); }
 .stat-item label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; font-family: 'Cinzel', serif; }
 .stat-item input { background: none; border: none; color: var(--text-bright); font-size: 18px; font-family: 'Crimson Pro', serif; padding: 0; width: 100%; outline: none; }
 
-/* LICENSE BOARD */
+/* LICENSE BOARD — 2D grid */
 .license-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 6px;
   flex: 1;
-  overflow-y: auto;
-  padding-right: 4px;
-  align-content: start;
+  overflow: auto;
+  padding: 0;
 }
 
-.license-grid::-webkit-scrollbar { width: 6px; }
+.license-grid::-webkit-scrollbar { width: 8px; height: 8px; }
 .license-grid::-webkit-scrollbar-track { background: var(--bg); }
 .license-grid::-webkit-scrollbar-thumb { background: var(--border-glow); border-radius: 3px; }
 
-.license-item {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 8px 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: all 0.15s;
-  font-size: 13px;
+.lic-table {
+  border-collapse: separate;
+  border-spacing: 2px;
 }
 
-.license-item:hover { border-color: var(--border-glow); background: var(--bg4); }
-.license-item.active {
-  background: rgba(200,168,75,0.1);
-  border-color: var(--gold-dim);
+.lic-cell {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  padding: 4px;
+  position: relative;
+  vertical-align: top;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+.lic-empty {
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.lic-special {
+  background: #2a2520;
+  border: 1px solid #4a3f2a;
+  cursor: default;
+}
+
+.lic-special .lic-cname {
+  color: var(--text-dim);
+}
+
+.lic-off {
+  background: #242424;
+  border: 1px solid #383838;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.lic-off:hover {
+  background: #2e2e2e;
+  border-color: var(--border-glow);
+}
+
+.lic-on {
+  background: rgba(200,168,75,0.15);
+  border: 1px solid var(--gold-dim);
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.lic-on:hover {
+  background: rgba(200,168,75,0.25);
+  border-color: var(--gold);
+}
+
+.lic-cname {
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--text-dim);
+  word-break: break-word;
+  max-height: 34px;
+  overflow: hidden;
+}
+
+.lic-on .lic-cname {
   color: var(--gold);
 }
 
-.license-check {
-  width: 14px; height: 14px;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 10px;
-  transition: all 0.15s;
+.lic-aoz {
+  font-size: 9px;
+  line-height: 1.1;
+  color: #666;
+  word-break: break-word;
+  max-height: 18px;
+  overflow: hidden;
+  margin-top: 1px;
+  font-style: italic;
 }
 
-.license-item.active .license-check {
-  background: var(--gold-dim);
-  border-color: var(--gold);
-  color: var(--bg);
+.lic-on .lic-aoz {
+  color: #a0864a;
 }
 
-.license-lp { margin-left: auto; font-size: 11px; color: var(--text-dim); font-family: 'Cinzel', serif; }
+.tip-aoz {
+  color: #888;
+  font-style: italic;
+  font-size: 11px;
+}
+
+.lic-clp {
+  position: absolute;
+  bottom: 3px;
+  right: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #555;
+  font-family: 'Cinzel', serif;
+  line-height: 1;
+}
+
+.lic-on .lic-clp {
+  color: var(--gold-dim);
+}
+
+/* Tooltip */
+#lic-tooltip {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  background: rgba(10,8,5,0.92);
+  border: 1px solid var(--border-glow);
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: var(--text);
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 220px;
+  line-height: 1.5;
+}
 
 /* ITEMS/EQUIPMENT TABLE */
 .item-table {

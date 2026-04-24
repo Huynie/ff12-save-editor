@@ -5,6 +5,7 @@ import { showPage, notify,
   renderParty,
   renderLicenses, selectLicChar, selectLicJob, toggleLicense, setAllLicenses,
   toggleLicLPRefund, toggleLicLPSpend,
+  showLicTooltip, hideLicTooltip,
   renderGambits, selectGamChar, toggleGambitSlot,
   renderEffects, selectEffChar, toggleEffect, setAllEffects,
   renderEquipment, addAllEquipment,
@@ -30,6 +31,7 @@ Object.assign(window, {
   // licenses
   selectLicChar, selectLicJob, toggleLicense, setAllLicenses,
   toggleLicLPRefund, toggleLicLPSpend,
+  showLicTooltip, hideLicTooltip,
   // gambits
   selectGamChar, toggleGambitSlot,
   // effects
