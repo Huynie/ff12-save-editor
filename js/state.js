@@ -28,7 +28,7 @@ function makeChar(name) {
     weapon: 'Dagger', offHand: 'None', helm: 'None',
     armor: 'None', accessory: 'None',
     licenses: new Array(LICENSES.length).fill(false),
-    gambits: Array(12).fill(null).map(() => ({ enabled: false, condition: 'Self', action: 'Attack' })),
+    gambits: Array(12).fill(null).map(() => ({ enabled: false, conditionId: 0xFFFF, actionId: 0xFFFF })),
     effects: new Array(STATUS_EFFECTS.length).fill(false),
   };
 }

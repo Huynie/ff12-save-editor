@@ -4,6 +4,7 @@ import {
   EQUIPMENT_WEAPONS, EQUIPMENT_ARMOR, EQUIPMENT_ACCESSORIES,
   CONSUMABLE_ITEMS, LOOT_ITEMS, ABILITIES, STATUS_EFFECTS,
   MAPS, KEY_ITEMS, BAZAAR_GOODS, BESTIARY_ENTRIES, SKY_PIRATES_DEN,
+  GAMBIT_CONDITIONS, GAMBIT_ACTIONS,
 } from './data.js';
 
 // License name → LICENSES index (built once at load)
@@ -280,19 +281,6 @@ export function toggleLicLPSpend() {
 // GAMBITS PAGE
 // ============================================================
 
-const GAMBIT_CONDITIONS = [
-  'Self','Ally: Any','Ally: HP<100%','Ally: HP<70%','Ally: HP<50%','Ally: HP<30%',
-  'Ally: Status=KO','Ally: Status=Blind','Ally: Status=Poison',
-  'Foe: Any','Foe: HP<100%','Foe: Nearest Visible','Foe: Weakest',
-  'Foe: Status=Sleep','Foe: Flying',
-];
-
-const GAMBIT_ACTIONS = [
-  'Attack','Magick: Cure','Magick: Cura','Magick: Curaga','Magick: Curaja',
-  'Magick: Fire','Magick: Thunder','Magick: Blizzard','Magick: Protect','Magick: Shell',
-  'Magick: Haste','Magick: Slow','Item: Potion','Item: Hi-Potion','Item: Phoenix Down',
-];
-
 export function renderGambits() {
   renderCharacterTabs('gam-char-tabs', 'selectGamChar', gamCurrentChar);
   const char = state.chars[gamCurrentChar];
@@ -302,11 +290,11 @@ export function renderGambits() {
     <div class="toggle-row">
       <div class="toggle ${g.enabled ? 'on' : ''}" onclick="toggleGambitSlot(${i})" style="margin-right:12px;"></div>
       <span style="color:var(--text-dim);width:20px;font-family:'Cinzel',serif;font-size:12px;">${i + 1}</span>
-      <select style="flex:1;margin:0 8px;" onchange="state.chars[${ci}].gambits[${i}].condition=this.value">
-        ${GAMBIT_CONDITIONS.map(c => `<option ${g.condition === c ? 'selected' : ''}>${c}</option>`).join('')}
+      <select style="flex:1;margin:0 8px;" onchange="state.chars[${ci}].gambits[${i}].conditionId=+this.value">
+        ${GAMBIT_CONDITIONS.map(c => `<option value="${c.id}"${g.conditionId === c.id ? ' selected' : ''}>${c.name}</option>`).join('')}
       </select>
-      <select style="flex:1;" onchange="state.chars[${ci}].gambits[${i}].action=this.value">
-        ${GAMBIT_ACTIONS.map(a => `<option ${g.action === a ? 'selected' : ''}>${a}</option>`).join('')}
+      <select style="flex:1;" onchange="state.chars[${ci}].gambits[${i}].actionId=+this.value">
+        ${GAMBIT_ACTIONS.map(a => `<option value="${a.id}"${g.actionId === a.id ? ' selected' : ''}>${a.name}</option>`).join('')}
       </select>
     </div>
   `).join('');

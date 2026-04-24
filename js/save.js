@@ -160,6 +160,16 @@ export function readSaveIntoState() {
         ch.effects[ei] = ((readU8(buf, base + OFF.CHAR_PRMNT_EFFECTS + byteIdx) >> bitIdx) & 1) === 1;
       }
     }
+
+    const onOff = readU16(buf, base + OFF.CHAR_GAMBIT_ON_OFF);
+    for (let gi = 0; gi < 12; gi++) {
+      const slotBase   = base + OFF.CHAR_GAMBIT_SLOTS + gi * 4;
+      ch.gambits[gi] = {
+        enabled:     ((onOff >> gi) & 1) === 1,
+        conditionId: readU16(buf, slotBase),
+        actionId:    readU16(buf, slotBase + 2),
+      };
+    }
   });
 
   CONSUMABLE_ITEMS.forEach((item, i) => { state.items[item]     = readU8(buf, OFF.CITEM_QNTY_ARRAY  + i); });
@@ -265,6 +275,15 @@ export function saveChanges() {
         writeU8(buf, base + OFF.CHAR_PRMNT_EFFECTS + byteIdx, b);
       }
     }
+
+    let onOff = 0;
+    for (let gi = 0; gi < 12; gi++) {
+      if (ch.gambits[gi].enabled) onOff |= (1 << gi);
+      const slotBase = base + OFF.CHAR_GAMBIT_SLOTS + gi * 4;
+      writeU16(buf, slotBase,     ch.gambits[gi].conditionId ?? 0xFFFF);
+      writeU16(buf, slotBase + 2, ch.gambits[gi].actionId    ?? 0xFFFF);
+    }
+    writeU16(buf, base + OFF.CHAR_GAMBIT_ON_OFF, onOff);
   });
 
   CONSUMABLE_ITEMS.forEach((item, i) => { writeU8(buf, OFF.CITEM_QNTY_ARRAY  + i, Math.min(99, Math.max(0, state.items[item]     || 0))); });
