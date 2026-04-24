@@ -311,15 +311,29 @@ export function toggleGambitSlot(i) {
 // STATUS EFFECTS PAGE
 // ============================================================
 
+const EFFECT_GROUPS = [
+  { label: 'Active Status Effects', start: 32, end: 64 },
+  { label: 'Status Immunities',     start: 0,  end: 32 },
+  { label: 'Elemental Weakness',    start: 64, end: 72 },
+  { label: 'Elemental Absorption',  start: 72, end: 80 },
+  { label: 'Elemental Half Damage', start: 80, end: 88 },
+  { label: 'Elemental Immunity',    start: 88, end: 96 },
+];
+
 export function renderEffects() {
   renderCharacterTabs('eff-char-tabs', 'selectEffChar', effCurrentChar);
   const char = state.chars[effCurrentChar];
-  document.getElementById('effects-grid').innerHTML = STATUS_EFFECTS.map((eff, i) => `
-    <div class="license-item ${char.effects[i] ? 'active' : ''}" onclick="toggleEffect(${i})" style="margin:2px;">
-      <div class="license-check">${char.effects[i] ? '✓' : ''}</div>
-      <span>${eff}</span>
-    </div>
-  `).join('');
+
+  document.getElementById('effects-grid').innerHTML = EFFECT_GROUPS.map(group => {
+    const header = `<div class="eff-group-header">${group.label}</div>`;
+    const items  = STATUS_EFFECTS.slice(group.start, group.end).map((eff, j) => {
+      const i     = group.start + j;
+      const on    = char.effects[i];
+      const title = eff.comment ? ` title="${eff.comment}"` : '';
+      return `<div class="eff-item ${on ? 'eff-on' : ''}" onclick="toggleEffect(${i})"${title}>${eff.name}</div>`;
+    }).join('');
+    return header + items;
+  }).join('');
 }
 
 export function selectEffChar(i) { effCurrentChar = i; renderEffects(); }

@@ -520,6 +520,45 @@ select option { background: var(--bg3); }
   font-size: 11px;
 }
 
+.eff-group-header {
+  grid-column: 1 / -1;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-transform: uppercase;
+  padding: 10px 4px 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.eff-item {
+  padding: 5px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.1s, color 0.1s, background 0.1s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eff-item:hover {
+  border-color: var(--gold-dim);
+  color: var(--text);
+}
+
+.eff-item.eff-on {
+  border-color: var(--gold);
+  background: rgba(200, 168, 75, 0.12);
+  color: var(--gold-light);
+}
+
 .lic-clp {
   position: absolute;
   bottom: 3px;
