@@ -4,7 +4,7 @@ import { state, setSaveData, saveData, saveFormat, saveOriginal, saveFilename } 
 import {
   MAIN_CHARS, ESPERS, LICENSES, CONSUMABLE_ITEMS,
   EQUIPMENT_WEAPONS, EQUIPMENT_ARMOR, EQUIPMENT_ACCESSORIES,
-  LOOT_ITEMS, MAPS, KEY_ITEMS, BESTIARY_ENTRIES, SKY_PIRATES_DEN, STATUS_EFFECTS,
+  LOOT_ITEMS, MAPS, KEY_ITEMS, BESTIARY_ENTRIES, SKY_PIRATES_DEN, STATUS_EFFECTS, BAZAAR_GOODS,
 } from './data.js';
 import { notify, showPage } from './render.js';
 
@@ -199,6 +199,11 @@ export function readSaveIntoState() {
     if (name) state.keyItems[i] = ((readU8(buf, OFF.KEYITEM_BIT_ARRAY + Math.floor(i / 8)) >> (i % 8)) & 1) === 1;
   });
 
+  BAZAAR_GOODS.forEach((_, i) => {
+    const b = readU8(buf, OFF.BAZAAR_GOODS + i);
+    state.bazaar[i] = { activated: (b & 0x01) !== 0, historyReset: (b & 0x02) !== 0 };
+  });
+
   // Sync general-page DOM inputs
   document.getElementById('edit-gil').value    = state.gil;
   document.getElementById('edit-clanpts').value = state.clanPts;
@@ -343,6 +348,14 @@ export function saveChanges() {
     let b = readU8(buf, OFF.KEYITEM_BIT_ARRAY + byi);
     b = state.keyItems[i] ? (b | (1 << bii)) : (b & ~(1 << bii));
     writeU8(buf, OFF.KEYITEM_BIT_ARRAY + byi, b);
+  });
+
+  BAZAAR_GOODS.forEach((_, i) => {
+    const entry = state.bazaar[i] || {};
+    let b = 0;
+    if (entry.activated)    b |= 0x01;
+    if (entry.historyReset) b |= 0x02;
+    writeU8(buf, OFF.BAZAAR_GOODS + i, b);
   });
 
   downloadSave();
