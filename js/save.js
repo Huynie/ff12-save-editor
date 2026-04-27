@@ -172,8 +172,8 @@ export function readSaveIntoState() {
     }
   });
 
-  CONSUMABLE_ITEMS.forEach((item, i) => { state.items[item]     = readU8(buf, OFF.CITEM_QNTY_ARRAY   + i); });
-  LOOT_ITEMS.forEach((item, i)        => { state.loot[item]      = readU8(buf, OFF.LOOT_QNTY_ARRAY    + i); });
+  CONSUMABLE_ITEMS.forEach((item, i) => { state.items[item] = readU8(buf, OFF.CITEM_QNTY_ARRAY + i); });
+  LOOT_ITEMS.forEach((item, i) => { if (item) state.loot[item] = readU8(buf, OFF.LOOT_QNTY_ARRAY + i * 2); });
   EQUIPMENT_WEAPONS.forEach((item, i) => { state.equipment[item] = readU8(buf, OFF.WEAPON_QNTY_ARRAY  + i * 2); });
   EQUIPMENT_ARMOR.forEach((item, i)   => { state.equipment[item] = readU8(buf, OFF.ARMOR_QNTY_ARRAY   + i * 2); });
   EQUIPMENT_ACCESSORIES.forEach((item, i) => { state.equipment[item] = readU8(buf, OFF.ACSRY_QNTY_ARRAY + i * 2); });
@@ -286,8 +286,8 @@ export function saveChanges() {
     writeU16(buf, base + OFF.CHAR_GAMBIT_ON_OFF, onOff);
   });
 
-  CONSUMABLE_ITEMS.forEach((item, i) => { writeU8(buf, OFF.CITEM_QNTY_ARRAY   + i,     Math.min(99, Math.max(0, state.items[item]     || 0))); });
-  LOOT_ITEMS.forEach((item, i)        => { writeU8(buf, OFF.LOOT_QNTY_ARRAY    + i,     Math.min(99, Math.max(0, state.loot[item]      || 0))); });
+  CONSUMABLE_ITEMS.forEach((item, i) => { writeU8(buf, OFF.CITEM_QNTY_ARRAY + i, Math.min(99, Math.max(0, state.items[item] || 0))); });
+  LOOT_ITEMS.forEach((item, i) => { if (item) writeU8(buf, OFF.LOOT_QNTY_ARRAY + i * 2, Math.min(99, Math.max(0, state.loot[item] || 0))); });
   EQUIPMENT_WEAPONS.forEach((item, i) => { writeU8(buf, OFF.WEAPON_QNTY_ARRAY  + i * 2, Math.min(99, Math.max(0, state.equipment[item] || 0))); });
   EQUIPMENT_ARMOR.forEach((item, i)   => { writeU8(buf, OFF.ARMOR_QNTY_ARRAY   + i * 2, Math.min(99, Math.max(0, state.equipment[item] || 0))); });
   EQUIPMENT_ACCESSORIES.forEach((item, i) => { writeU8(buf, OFF.ACSRY_QNTY_ARRAY + i * 2, Math.min(99, Math.max(0, state.equipment[item] || 0))); });

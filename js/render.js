@@ -437,7 +437,7 @@ export function adjEquip(prefix, fi, delta) {
 }
 
 export function renderItems() { renderInventoryTable('items-ui', CONSUMABLE_ITEMS, 'items', 'Consumable Items'); }
-export function renderLoot()  { renderInventoryTable('loot-ui',  LOOT_ITEMS,       'loot',  'Loot & Materials'); }
+export function renderLoot()  { renderInventoryTable('loot-ui',  LOOT_ITEMS.filter(Boolean), 'loot',  'Loot & Materials'); }
 
 export function addAllEquipment() {
   Object.keys(state.equipment).forEach(k => state.equipment[k] = 1);

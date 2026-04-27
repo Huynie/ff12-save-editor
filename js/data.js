@@ -855,16 +855,115 @@ export const ACCESSORY_GROUPS = [
   { label: 'Bombs',            items: ['Onion Bombs','Poison Bombs','Stun Bombs','Oil Bombs','Chaos Bombs','Stink Bombs','Water Bombs','Castellanos'] },
 ];
 
-export const LOOT_ITEMS = [
-  'Arcana','Dark Matter','Electrum','Feystone','Demon Feather','Beastlord Horn',
-  'Quality Pelt','Prime Pelt','Aged Turtle Shell','Salamand Halcyon',
-  'Dragon Aevis Scale','Dorsal Fin','Wyvern Fang','Serpentarius',
-  'Tattered Garment','Red Fang','Windslicer Pinion','Wyrm Carapace',
-  'Slaven Harness','Ancient Turtle Shell','Tyrant Hide','Behemoth Steak',
-  'Quality Hide','Iron Carapace','Steel Carapace','Quality Stone','Quality Lumber',
-  'Bone Fragment','Charger Barding','Wolf Pelt','Wind Crystal','Earth Crystal',
-  'Fire Crystal','Ice Crystal','Holy Crystal','Dark Crystal','Blood-darkened Bone',
-];
+// LOOT_ITEMS: sparse array indexed by (ID - 8192), stride 2 in save file.
+// Undefined slots are gaps; only truthy entries are read/written/rendered.
+export const LOOT_ITEMS = (() => {
+  const a = [];
+  const s = (id, name) => { a[id - 8192] = name; };
+  s(8192, 'Teleport Stone');
+  // Stones 8224–8231
+  s(8224,'Earth Stone');  s(8225,'Wind Stone');  s(8226,'Water Stone'); s(8227,'Fire Stone');
+  s(8228,'Ice Stone');    s(8229,'Storm Stone'); s(8230,'Holy Stone');  s(8231,'Dark Stone');
+  // Magicite 8232–8239
+  s(8232,'Earth Magicite'); s(8233,'Wind Magicite'); s(8234,'Water Magicite'); s(8235,'Fire Magicite');
+  s(8236,'Ice Magicite');   s(8237,'Storm Magicite'); s(8238,'Holy Magicite'); s(8239,'Dark Magicite');
+  // Crystals 8240–8247
+  s(8240,'Earth Crystal'); s(8241,'Wind Crystal'); s(8242,'Water Crystal'); s(8243,'Fire Crystal');
+  s(8244,'Ice Crystal');   s(8245,'Storm Crystal'); s(8246,'Holy Crystal'); s(8247,'Dark Crystal');
+  // Zodiac Gems 8248–8259
+  s(8248,'Aries Gem'); s(8249,'Taurus Gem'); s(8250,'Gemini Gem'); s(8251,'Cancer Gem');
+  s(8252,'Leo Gem');   s(8253,'Virgo Gem');  s(8254,'Libra Gem'); s(8255,'Scorpio Gem');
+  s(8256,'Sagittarius Gem'); s(8257,'Capricorn Gem'); s(8258,'Aquarius Gem'); s(8259,'Pisces Gem');
+  // Halcyons 8260–8267
+  s(8260,'Salamand Halcyon'); s(8261,'Mardu Halcyon'); s(8262,'Leshach Halcyon'); s(8263,'Gnoma Halcyon');
+  s(8264,'Undin Halcyon');    s(8265,'Sylphi Halcyon'); s(8266,'Diakon Halcyon'); s(8267,'Leamonde Halcyon');
+  // Arcana / High Arcana 8268–8269
+  s(8268,'Arcana'); s(8269,'High Arcana');
+  // Shells & Carapaces 8270–8277
+  s(8270,'Turtle Shell'); s(8271,'Aged Turtle Shell'); s(8272,'Ancient Turtle Shell'); s(8273,'Molting');
+  s(8274,'Iron Carapace'); s(8275,'Wyrm Carapace'); s(8276,'Insect Husk'); s(8277,'Battlewyrm Carapace');
+  // Barding & Scales 8278–8283
+  s(8278,'Destrier Barding'); s(8279,'Charger Barding');
+  s(8280,'Fish Scale'); s(8281,'Yensa Scale'); s(8282,'Ichthon Scale'); s(8283,'Ring Wyrm Scale');
+  // Wool 8284–8287
+  s(8284,'Drab Wool'); s(8285,'Braid Wool'); s(8286,'Fine Wool'); s(8287,'Blood Wool');
+  // Pelts & Hides 8288–8300
+  s(8288,'Rat Pelt');    s(8289,'Snake Skin');   s(8290,'Tyrant Hide');      s(8291,'Quality Hide');
+  s(8292,'Beastlord Hide'); s(8293,'Tanned Hide'); s(8294,'Tanned Giantskin');
+  s(8295,'Tanned Tyrant Hide'); s(8296,'Prime Tanned Hide');
+  s(8297,'Wolf Pelt'); s(8298,'Coeurl Pelt'); s(8299,'Quality Pelt'); s(8300,'Prime Pelt');
+  // Feathers 8301–8306
+  s(8301,'Small Feather'); s(8302,'Large Feather'); s(8303,'Chocobo Feather');
+  s(8304,'Giant Feather'); s(8305,'Bundle of Feathers'); s(8306,'Windslicer Pinion');
+  // Horns & Fangs 8307–8313
+  s(8307,'Horn'); s(8308,'Pointed Horn'); s(8309,'Solid Horn');
+  s(8310,'Bat Fang'); s(8311,'Crooked Fang'); s(8312,'Spiral Incisor'); s(8313,'Wyvern Fang');
+  // Fruit & Plants 8314–8319
+  s(8314,'Cactus Fruit'); s(8315,'Succulent Fruit'); s(8316,'Screamroot');
+  s(8317,'Malboro Vine'); s(8318,'Malboro Fruit'); s(8319,'Malboro Flower');
+  // Bone / Lumber / Stone 8320–8328
+  s(8320,'Bone Fragment'); s(8321,'Sturdy Bone'); s(8322,'Blood-darkened Bone');
+  s(8323,'Lumber'); s(8324,'Quality Lumber'); s(8325,'Solid Stone'); s(8326,'Quality Stone');
+  s(8327,'Iron Scraps'); s(8328,'Iron Ore');
+  // Liquids & Jewels 8329–8333
+  s(8329,'Green Liquid'); s(8330,'Yellow Liquid'); s(8331,'Silver Liquid');
+  s(8332,'Glass Jewel'); s(8333,'Sky Jewel');
+  // Demon parts 8334–8336
+  s(8334,'Demon Eyeball'); s(8335,'Demon Feather'); s(8336,'Demon Tail');
+  // Grimoires & Books 8337–8343
+  s(8337,'Grimoire Togail'); s(8338,'Grimoire Aidhed');
+  s(8339,'Bomb Ashes'); s(8340,'Bomb Shell');
+  s(8341,'Book of Orgain'); s(8342,'Book of Orgain-Cent'); s(8343,'Book of Orgain-Mille');
+  // Flesh 8344–8347
+  s(8344,'Foul Flesh'); s(8345,'Festering Flesh'); s(8346,'Maggoty Flesh'); s(8347,'Forbidden Flesh');
+  // Feystone & Junk 8348–8357
+  s(8348,'Feystone'); s(8349,'Pebble');
+  s(8350,'Broken Sword'); s(8351,'Broken Greataxe'); s(8352,'Broken Spear'); s(8353,'Bent Staff');
+  s(8354,'Moon Ring'); s(8355,'Bundle of Needles'); s(8356,'Coeurl Whisker'); s(8357,'Mallet');
+  // Monster drops 8358–8375
+  s(8358,'Tattered Garment'); s(8359,'Split Armor'); s(8360,'Chimera Head'); s(8361,'Rat Tail');
+  s(8362,'Slaven Harness'); s(8363,'Blood-stained Necklace'); s(8364,'Destrier Mane');
+  s(8365,"Wardog's Band"); s(8366,'Soul of Thamasa');
+  s(8367,'Beastlord Horn'); s(8368,'Vampyr Fang'); s(8369,"Great Serpent's Fang");
+  s(8370,"Death's-Head"); s(8371,'Ancient Bone'); s(8372,'Wyrm Bone'); s(8373,'Tyrant Bone');
+  s(8374,'Mirror Scale'); s(8375,'Emperor Scale');
+  // Rare metals 8376–8383
+  s(8376,'Mythril'); s(8377,'Adamantite'); s(8378,'Scarletite'); s(8379,'Damascus Steel');
+  s(8380,'Orichalcum'); s(8381,'Mystletainn'); s(8382,'Einherjarium'); s(8383,'Electrum');
+  // Fins / eyes / organs 8384–8389
+  s(8384,'Dorsal Fin'); s(8385,'Yensa Fin'); s(8386,'Ring Wyrm Liver');
+  s(8387,'Eye of the Hawk'); s(8388,'Serpent Eye'); s(8389,'Ambrosia');
+  // Liquids & Powders 8390–8398
+  s(8390,'Foul Liquid'); s(8391,'Putrid Liquid'); s(8392,'Caramel'); s(8393,'Slime Oil');
+  s(8394,'Unpurified Ether'); s(8395,'Demon Drink');
+  s(8396,'Death Powder'); s(8397,'Soul Powder'); s(8398,'Zombie Powder');
+  // Insects & Wings 8399–8406
+  s(8399,'Snowfly'); s(8400,'Corpse Fly'); s(8401,'Bat Wing'); s(8402,'Wyvern Wing');
+  s(8403,'Bomb Fragment'); s(8404,'Throat Wolf Blood'); s(8405,'Frogspawn'); s(8406,'Frog Oil');
+  // Food & Consumable loot 8407–8421
+  s(8407,'Behemoth Steak'); s(8408,'Gysahl Greens'); s(8409,'White Incense');
+  s(8410,'Antarctic Wind'); s(8411,'Arctic Wind'); s(8412,'Wrath of the Gods');
+  s(8413,'Charged Gizzard'); s(8414,'Lifewick'); s(8415,'Ketu Board');
+  s(8416,'Magick Lamp'); s(8417,"Hell-Gate's Flame"); s(8418,'Sickle-Blade');
+  s(8419,'Stardust'); s(8420,'Moondust'); s(8421,'Rainbow Egg');
+  // Misc drops 8422–8427
+  s(8422,'Four-leaf Clover'); s(8423,'Gimble Stalk'); s(8424,'Onion');
+  s(8425,"Jack-o'-Lantern"); s(8426,'Tomato Stalk'); s(8427,"Demon's Sigh");
+  // Special / endgame 8428–8437
+  s(8428,'Omega Badge'); s(8429,'Empyreal Soul'); s(8430,'Serpentarius');
+  s(8431,'Gemsteel'); s(8432,"Centurio Hero's Badge"); s(8433,"Horakhty's Flame");
+  s(8434,'Phobos Glaze'); s(8435,'Deimos Clay'); s(8436,"Godslayer's Badge"); s(8437,"Lu Shang's Badge");
+  // Fishing / Bazaar exclusive 8448–8461 (gap 8438–8447)
+  s(8448,'Empty Bottle'); s(8449,'Common Fish'); s(8450,'Delicious Fish');
+  s(8451,'Nebra Succulent'); s(8452,'Peach Tuft'); s(8453,'Green Tuft');
+  s(8454,'Orange Tuft'); s(8455,'Brown Tuft'); s(8456,'White Tuft');
+  s(8457,'Valeblossom Dew'); s(8458,'Semclam Shell'); s(8459,'Nebralim');
+  s(8460,'Great Serpentskin'); s(8461,'Bhujerban Madhu');
+  // Misc 8466–8471 (gap 8462–8465)
+  s(8466,'Sandalwood Chop'); s(8467,'Pinewood Chop'); s(8468,'Small Package');
+  s(8469,'Dewdrop Pebble'); s(8470,'Black Orb'); s(8471,'Jaya Stick');
+  return a;
+})();
 
 export const ABILITIES = [
   'Cure','Blindna','Vox','Poisona','Cura','Raise','Curaga','Stona','Regen',
