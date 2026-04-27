@@ -502,7 +502,7 @@ function renderToggleGrid(containerId, items, stateArr, label, toggleFn) {
     <div class="panel">
       <div class="panel-header"><span class="panel-title">${label}</span></div>
       <div class="panel-body">
-        <div class="license-grid">
+        <div class="item-list">
           ${items.map((item, i) => `
             <div class="license-item ${stateArr[i] ? 'active' : ''}" onclick="${toggleFn}(${i})">
               <div class="license-check">${stateArr[i] ? '✓' : ''}</div>
@@ -515,18 +515,36 @@ function renderToggleGrid(containerId, items, stateArr, label, toggleFn) {
   `;
 }
 
-export function renderMaps()     { renderToggleGrid('maps-ui',     MAPS,             state.maps,         'Discovered Maps',     'toggleMap');      }
-export function renderKeyItems() { renderToggleGrid('keyitems-ui', KEY_ITEMS,        state.keyItems,     'Key Items',           'toggleKeyItem');  }
-export function renderBestiary() { renderToggleGrid('bestiary-ui', BESTIARY_ENTRIES, state.bestiary,     'Bestiary Entries',    'toggleBestiary'); }
-export function renderDen()      { renderToggleGrid('den-ui',      SKY_PIRATES_DEN,  state.skyPiratesDen,"Sky Pirate's Den",   'toggleDen');      }
+function renderSparseList(containerId, sparseArr, stateArr, label, toggleFn) {
+  document.getElementById(containerId).innerHTML = `
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">${label}</span></div>
+      <div class="panel-body">
+        <div class="item-list">
+          ${sparseArr.map((name, i) => !name ? '' : `
+            <div class="license-item ${stateArr[i] ? 'active' : ''}" onclick="${toggleFn}(${i})">
+              <div class="license-check">${stateArr[i] ? '✓' : ''}</div>
+              <span>${name}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderMaps()     { renderSparseList('maps-ui',     MAPS,      state.maps,     'Discovered Maps', 'toggleMap');     }
+export function renderKeyItems() { renderSparseList('keyitems-ui', KEY_ITEMS, state.keyItems, 'Key Items',       'toggleKeyItem'); }
+export function renderBestiary() { renderToggleGrid('bestiary-ui', BESTIARY_ENTRIES, state.bestiary,     'Bestiary Entries',  'toggleBestiary'); }
+export function renderDen()      { renderToggleGrid('den-ui',      SKY_PIRATES_DEN,  state.skyPiratesDen,"Sky Pirate's Den",  'toggleDen');      }
 
 export function toggleMap(i)      { state.maps[i]         = !state.maps[i];         renderMaps();     }
 export function toggleKeyItem(i)  { state.keyItems[i]     = !state.keyItems[i];     renderKeyItems(); }
 export function toggleBestiary(i) { state.bestiary[i]     = !state.bestiary[i];     renderBestiary(); }
 export function toggleDen(i)      { state.skyPiratesDen[i]= !state.skyPiratesDen[i];renderDen();      }
 
-export function setAllMaps(val)      { state.maps.fill(val);         renderMaps();     }
-export function setAllKeyItems(val)  { state.keyItems.fill(val);     renderKeyItems(); }
+export function setAllMaps(val)      { MAPS.forEach((n, i)      => { if (n) state.maps[i]      = val; }); renderMaps();     }
+export function setAllKeyItems(val)  { KEY_ITEMS.forEach((n, i) => { if (n) state.keyItems[i]  = val; }); renderKeyItems(); }
 export function setAllBestiary(val)  { state.bestiary.fill(val);     renderBestiary(); }
 export function setAllDen(val)       { state.skyPiratesDen.fill(val);renderDen();      }
 

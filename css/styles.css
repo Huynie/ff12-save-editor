@@ -427,12 +427,24 @@ select option { background: var(--bg3); }
   padding: 0;
 }
 
-/* Pill-item grids — abilities, maps, key items, bestiary, den */
+/* Pill-item grids — abilities, bestiary, den */
 .panel-body .license-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   align-content: flex-start;
+}
+
+/* 3-column list — maps, key items */
+.item-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 16px;
+  row-gap: 4px;
+}
+
+@media (max-width: 600px) {
+  .item-list { grid-template-columns: 1fr; }
 }
 
 /* PILL ITEMS — abilities / maps / key items / bestiary / den */

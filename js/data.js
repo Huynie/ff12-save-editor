@@ -1124,30 +1124,66 @@ export const STATUS_EFFECTS = [
   { name: 'Immune: Dark',      comment: '' },
 ];
 
-export const MAPS = [
-  'Rabanastre','Nalbina Fortress','Barheim Passage','Estersand','Westersand',
-  'Giza Plains','Garamsythe Waterway','Ogir-Yensa Sandsea','Nam-Yensa Sandsea',
-  'Bhujerba','Lhusu Mines','Dreadnought Leviathan','Skycity of Bhujerba',
-  'Nalbina Town','The Sandsea','Phon Coast','Tchita Uplands','Sochen Cave Palace',
-  'Old Archades','Archades','Imperial City of Archades','Draklor Laboratory',
-  'Balfonheim Port','Cerobi Steppe','Giruvegan','Great Crystal','Feywood',
-  'Nabreus Deadlands','Nabradia Necrohol','Ridorana Cataract','Pharos - First Ascent',
-  'Pharos - Second Ascent','Pharos - Third Ascent','Pharos Subterra',
-  'Henne Mines','Golmore Jungle','Ozmone Plain','Jahara','Eruyt Village',
-  'Salikawood','Paramina Rift','Stilshrine of Miriam','Mt Bur-Omisace',
-];
+// Sparse array: index = ID − 32768. Bit stored in MAP_BIT_ARRAY at that bit position.
+export const MAPS = (() => {
+  const a = []; const s = (id, n) => { a[id - 32768] = n; };
+  s(32768,'Rabanastre');         s(32769,'Nalbina Fortress');    s(32770,'Bhujerba');
+  s(32771,'Jahara');             s(32772,'Eruyt Village');        s(32773,'Mt Bur-Omisace');
+  s(32774,'Archades');           s(32775,'Balfonheim Port');
+  s(32776,'Dalmasca Estersand'); s(32777,'Dalmasca Westersand'); s(32778,'Giza Plains');
+  s(32779,'Ogir-Yensa Sandsea'); s(32780,'Nam-Yensa Sandsea');   s(32781,'Mosphoran Highwaste');
+  s(32782,'Salikawood');         s(32783,'Nabreus Deadlands');    s(32784,'Ozmone Plain');
+  s(32785,'Golmore Jungle');     s(32786,'Feywood');              s(32787,'Paramina Rift');
+  s(32788,'Phon Coast');         s(32789,'Tchita Uplands');       s(32790,'Cerobi Steppe');
+  s(32791,'Ridorana Cataract');  s(32792,'Garamsythe Waterway'); s(32793,'Barheim Passage');
+  s(32794,'Zertinan Caverns');   s(32795,'Lhusu Mines');          s(32796,'Tomb of Raithwall');
+  s(32797,'Necrohol of Nabudis');s(32798,'Henne Mines');          s(32799,'Giruvegan');
+  s(32800,'Stilshrine of Miriam');s(32801,'Sochen Cave Palace'); s(32802,'Draklor Laboratories');
+  // 32803 unassigned
+  s(32804,'Leviathan');          s(32805,'Bahamut');              s(32806,'Royal Palace of Rabanastre');
+  // Candles (bits 39–43)
+  s(32807,'Garamsythe Candle');  s(32808,'Barheim Candle');       s(32809,'Lhusu Candle');
+  s(32810,'Henne Candle');       s(32811,'Feywood Candle');
+  // Extra maps (bits 44–47)
+  s(32812,'Nalbina Dungeons');   s(32813,'Pharos: First Ascent'); s(32814,'Pharos: Second Ascent');
+  s(32815,'Pharos: Third Ascent');
+  return a;
+})();
 
-export const KEY_ITEMS = [
-  'Crescent Stone','Dragon Scale','Gnoma Halcyon','Salamand Halcyon (Key)',
-  'Sylphi Halcyon','Undine Halcyon','Treaty-Blade','Wyrmfire Shot',
-  'Canopic Jar','Sluice Gate Key','Gate Crystal','Sorrow','Ancient Grimoire',
-  'Knot of Rust (Key)','Manufacted Nethicite','Levistone','Tombstone',
-  'Moonstone','Garif Headpiece','Phials','Phon Certificates',
-  'Airship Pass','Bhujerba Passage','Shard of Twilight',
-  'Clan Primer','Cockatrice Gem','Ring of the Eft',
-  'Valeblossom Dew','Magicite Shard','Lusterless Medallion',
-  'Tattered Garment (Key)','Broken Sword','Medallion Piece',
-];
+// Sparse array: index = ID − 32864. Bit stored in KEYITEM_BIT_ARRAY at that bit position.
+export const KEY_ITEMS = (() => {
+  const a = []; const s = (id, n) => { a[id - 32864] = n; };
+  // Bottles (bits 0–4)
+  s(32864,'Blue Bottle');        s(32865,'Green Bottle');        s(32866,'Red Bottle');
+  s(32867,'Yellow Bottle');      s(32868,'Black Bottle');
+  // Monographs (bits 5–11)
+  s(32869,"Sage's Monograph");   s(32870,"Hunter's Monograph");  s(32871,"Knight's Monograph");
+  s(32872,"Dragoon's Monograph");s(32873,"Mage's Monograph");    s(32874,"Warmage's Monograph");
+  s(32875,"Scholar's Monograph");
+  // Misc (bit 12)
+  s(32876,'Canopic Jar');
+  // Keys / Medallions (bits 30–51)
+  s(32894,'Site 3 Key');         s(32895,'Site 11 Key');
+  s(32897,'Medallion of Bravery');s(32898,'Medallion of Might'); s(32899,'Medallion of Love');
+  s(32901,'Stone of the Condemner');s(32915,'Barheim Key');
+  s(32943,'Sluice Gate Key');    s(32949,'Ageworn Key');         s(32950,'Soul Ward Key');
+  // Messages (bits 68–72)
+  s(32932,'Wanly-limned Message');s(32933,'Green-hued Message'); s(32934,'Vermillion Message');
+  s(32935,'Auric Message');      s(32936,'Onyx Message');
+  // Trophies (bits 88–118)
+  s(32952,'Shelled Trophy');     s(32953,'Fur-scaled Trophy');   s(32954,'Bony Trophy');
+  s(32955,'Fanged Trophy');      s(32956,'Hide-covered Trophy'); s(32957,'Maned Trophy');
+  s(32958,'Fell Trophy');        s(32959,'Accursed Trophy');     s(32960,'Beaked Trophy');
+  s(32961,'Maverick Trophy');    s(32962,'Soulless Trophy');     s(32963,'Leathern Trophy');
+  s(32964,'Sickle Trophy');      s(32965,'Vengeful Trophy');     s(32966,'Gravesoil Trophy');
+  s(32967,'Metallic Trophy');    s(32968,'Slimy Trophy');        s(32969,'Scythe Trophy');
+  s(32970,'Feathered Trophy');   s(32971,'Skull Trophy');        s(32972,'Mind Trophy');
+  s(32973,'Eternal Trophy');     s(32974,'Clawed Trophy');       s(32975,'Odiferous Trophy');
+  s(32976,'Whiskered Trophy');   s(32977,'Frigid Trophy');       s(32978,'Ensanguined Trophy');
+  s(32979,'Cruel Trophy');       s(32980,'Adamantine Trophy');   s(32981,'Reptilian Trophy');
+  s(32982,'Vile Trophy');
+  return a;
+})();
 
 export const BAZAAR_GOODS = [
   {name:"Weak-Kneed Soldier's Spear",items:'Javelin x 1'},{name:"Traveler's Garb",items:'Leather Clothing x 1'},

@@ -4,7 +4,7 @@ import { state, setSaveData, saveData, saveFormat, saveOriginal, saveFilename } 
 import {
   MAIN_CHARS, ESPERS, LICENSES, CONSUMABLE_ITEMS,
   EQUIPMENT_WEAPONS, EQUIPMENT_ARMOR, EQUIPMENT_ACCESSORIES,
-  LOOT_ITEMS, BESTIARY_ENTRIES, SKY_PIRATES_DEN, STATUS_EFFECTS,
+  LOOT_ITEMS, MAPS, KEY_ITEMS, BESTIARY_ENTRIES, SKY_PIRATES_DEN, STATUS_EFFECTS,
 } from './data.js';
 import { notify, showPage } from './render.js';
 
@@ -192,6 +192,13 @@ export function readSaveIntoState() {
   const denBits = readI32(buf, OFF.SKY_PIRATES_DEN);
   state.skyPiratesDen = SKY_PIRATES_DEN.map((_, i) => ((denBits >>> i) & 1) === 1);
 
+  MAPS.forEach((name, i) => {
+    if (name) state.maps[i] = ((readU8(buf, OFF.MAP_BIT_ARRAY + Math.floor(i / 8)) >> (i % 8)) & 1) === 1;
+  });
+  KEY_ITEMS.forEach((name, i) => {
+    if (name) state.keyItems[i] = ((readU8(buf, OFF.KEYITEM_BIT_ARRAY + Math.floor(i / 8)) >> (i % 8)) & 1) === 1;
+  });
+
   // Sync general-page DOM inputs
   document.getElementById('edit-gil').value    = state.gil;
   document.getElementById('edit-clanpts').value = state.clanPts;
@@ -322,6 +329,21 @@ export function saveChanges() {
   let denBits = 0;
   state.skyPiratesDen.forEach((on, i) => { if (on) denBits |= (1 << i); });
   writeI32(buf, OFF.SKY_PIRATES_DEN, denBits);
+
+  MAPS.forEach((name, i) => {
+    if (!name) return;
+    const byi = Math.floor(i / 8), bii = i % 8;
+    let b = readU8(buf, OFF.MAP_BIT_ARRAY + byi);
+    b = state.maps[i] ? (b | (1 << bii)) : (b & ~(1 << bii));
+    writeU8(buf, OFF.MAP_BIT_ARRAY + byi, b);
+  });
+  KEY_ITEMS.forEach((name, i) => {
+    if (!name) return;
+    const byi = Math.floor(i / 8), bii = i % 8;
+    let b = readU8(buf, OFF.KEYITEM_BIT_ARRAY + byi);
+    b = state.keyItems[i] ? (b | (1 << bii)) : (b & ~(1 << bii));
+    writeU8(buf, OFF.KEYITEM_BIT_ARRAY + byi, b);
+  });
 
   downloadSave();
 }

@@ -23,7 +23,8 @@ export const OFF = {
   PARTY_LEADER:      0x00007bfc,
   PARTY_SLOT1:       0x00007ba0,
   PARTY_SLOT2:       0x00007bd6,
-  KEYITEM_BIT_ARRAY: 0x00007098,
+  KEYITEM_BIT_ARRAY: 0x00007098,  // 16 bytes (128 bits), bits 0–118 used
+  MAP_BIT_ARRAY:     0x000070a8,  // 6 bytes (48 bits), bits 0–47 used
   MAGICK_BIT_ARRAY:  0x00007068,
   TECH_BIT_ARRAY:    0x00007074,
   GAMBIT_BIT_ARRAY:  0x00007078,
