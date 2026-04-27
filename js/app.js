@@ -8,7 +8,7 @@ import { showPage, notify,
   showLicTooltip, hideLicTooltip,
   renderGambits, selectGamChar, toggleGambitSlot,
   renderEffects, selectEffChar, toggleEffect, setAllEffects,
-  renderEquipment, addAllEquipment,
+  renderEquipment, addAllEquipment, toggleEquipGroup, adjEquip,
   renderItems, maxAllItems,
   renderLoot, maxAllLoot,
   renderAbilities, toggleAbility, setAllAbilities,
@@ -37,7 +37,8 @@ Object.assign(window, {
   // effects
   selectEffChar, toggleEffect, setAllEffects,
   // equipment / items / loot
-  addAllEquipment, maxAllItems, maxAllLoot,
+  renderEquipment, addAllEquipment, toggleEquipGroup, adjEquip,
+  maxAllItems, maxAllLoot,
   // abilities
   toggleAbility, setAllAbilities,
   // maps / keyitems / bestiary / den

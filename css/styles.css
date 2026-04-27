@@ -850,3 +850,91 @@ input[type="range"]::-webkit-slider-thumb {
 .hidden { display: none !important; }
 .mt-16 { margin-top: 16px; }
 .flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+/* EQUIPMENT ACCORDION */
+.eq-category { margin-bottom: 20px; }
+
+.eq-cat-title {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-transform: uppercase;
+  padding: 0 0 8px 2px;
+  border-bottom: 1px solid var(--border-glow);
+  margin-bottom: 6px;
+}
+
+.eq-section { border: 1px solid var(--border); border-radius: 3px; margin-bottom: 3px; overflow: hidden; }
+
+.eq-hdr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg3);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.1s;
+}
+.eq-hdr:hover { background: var(--bg4); }
+
+.eq-hdr-label { flex: 1; font-size: 13px; color: var(--text); }
+
+.eq-badge {
+  font-size: 11px;
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  background: rgba(200,168,75,0.12);
+  border: 1px solid var(--gold-dim);
+  border-radius: 10px;
+  padding: 1px 7px;
+}
+
+.eq-chevron { font-size: 9px; color: var(--text-dim); }
+
+.eq-body { padding: 4px 6px; background: var(--bg2); }
+
+.eq-row {
+  display: flex;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: 2px;
+  transition: background 0.1s;
+}
+.eq-row:hover { background: var(--bg3); }
+.eq-row.eq-owned { background: rgba(200,168,75,0.06); }
+.eq-row.eq-owned:hover { background: rgba(200,168,75,0.1); }
+
+.eq-name {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.eq-owned .eq-name { color: var(--text); }
+
+.eq-ctrl { display: flex; align-items: center; gap: 4px; }
+
+.eq-qty {
+  min-width: 20px;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  color: var(--gold);
+}
+
+.eq-btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  background: var(--bg4);
+  color: var(--text-dim);
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  transition: border-color 0.1s, color 0.1s;
+}
+.eq-btn:hover { border-color: var(--gold-dim); color: var(--gold-light); }
+.eq-btn.eq-add { border-color: var(--border-glow); color: var(--text); }

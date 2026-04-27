@@ -1,7 +1,7 @@
 import { state } from './state.js';
 import {
   MAIN_CHARS, CHARACTERS, JOBS, ESPERS, LICENSES, DEFAULT_LICENSES, BOARD_LAYOUTS, AOZ_WEAPON_ALIASES,
-  EQUIPMENT_WEAPONS, EQUIPMENT_ARMOR, EQUIPMENT_ACCESSORIES,
+  EQUIPMENT_WEAPONS, EQUIPMENT_ARMOR, EQUIPMENT_ACCESSORIES, WEAPON_GROUPS, ARMOR_GROUPS, ACCESSORY_GROUPS,
   CONSUMABLE_ITEMS, LOOT_ITEMS, ABILITIES, STATUS_EFFECTS,
   MAPS, KEY_ITEMS, BAZAAR_GOODS, BESTIARY_ENTRIES, SKY_PIRATES_DEN,
   GAMBIT_CONDITIONS, GAMBIT_ACTIONS,
@@ -379,39 +379,61 @@ function renderInventoryTable(containerId, items, stateProp, label) {
   `;
 }
 
+// tracks which accordion sections are open; 'w-0' = Daggers open by default
+let equipOpen = null;
+
+function initEquipOpen() {
+  if (equipOpen === null) equipOpen = new Set(['w-0']);
+}
+
+function buildEquipSection(prefix, groups, flatArray) {
+  return groups.map((group, gi) => {
+    const key        = `${prefix}-${gi}`;
+    const isOpen     = equipOpen.has(key);
+    const ownedCount = group.items.filter(n => (state.equipment[n] || 0) > 0).length;
+
+    const rows = isOpen ? group.items.map(name => {
+      const fi  = flatArray.indexOf(name);
+      const qty = state.equipment[name] || 0;
+      return `<div class="eq-row${qty > 0 ? ' eq-owned' : ''}">
+        <span class="eq-name">${name}</span>
+        <div class="eq-ctrl">
+          ${qty > 0 ? `<button class="eq-btn" onclick="adjEquip('${prefix}',${fi},-1)">−</button><span class="eq-qty">${qty}</span>` : ''}
+          <button class="eq-btn eq-add" onclick="adjEquip('${prefix}',${fi},1)">+</button>
+        </div>
+      </div>`;
+    }).join('') : '';
+
+    return `<div class="eq-section">
+      <div class="eq-hdr" onclick="toggleEquipGroup('${key}')">
+        <span class="eq-hdr-label">${group.label}</span>
+        ${ownedCount > 0 ? `<span class="eq-badge">${ownedCount}/${group.items.length}</span>` : ''}
+        <span class="eq-chevron">${isOpen ? '▲' : '▼'}</span>
+      </div>
+      ${isOpen ? `<div class="eq-body">${rows}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
 export function renderEquipment() {
-  const weaponRows = EQUIPMENT_WEAPONS.map(item => `
-    <tr><td>${item}</td>
-    <td><input type="number" value="${state.equipment[item] || 0}" min="0" max="99" onchange="state.equipment['${item}']=+this.value" style="width:60px;"></td>
-    <td><button class="btn btn-primary" style="padding:3px 8px;font-size:11px;" onclick="state.equipment['${item}']=1;this.closest('tr').querySelector('input').value=1">+1</button></td>
-    </tr>`).join('');
-
-  const armorRows = EQUIPMENT_ARMOR.map(item => `
-    <tr><td>${item}</td>
-    <td><input type="number" value="${state.equipment[item] || 0}" min="0" max="99" onchange="state.equipment['${item}']=+this.value" style="width:60px;"></td>
-    <td><button class="btn btn-primary" style="padding:3px 8px;font-size:11px;" onclick="state.equipment['${item}']=1;this.closest('tr').querySelector('input').value=1">+1</button></td>
-    </tr>`).join('');
-
-  const accRows = EQUIPMENT_ACCESSORIES.map(item => `
-    <tr><td>${item}</td>
-    <td><input type="number" value="${state.equipment[item] || 0}" min="0" max="99" onchange="state.equipment['${item}']=+this.value" style="width:60px;"></td>
-    <td><button class="btn btn-primary" style="padding:3px 8px;font-size:11px;" onclick="state.equipment['${item}']=1;this.closest('tr').querySelector('input').value=1">+1</button></td>
-    </tr>`).join('');
-
+  initEquipOpen();
   document.getElementById('equipment-ui').innerHTML = `
-    <div class="panel">
-      <div class="panel-header"><span class="panel-title">Weapons</span></div>
-      <div class="panel-body" style="padding:0;"><table class="item-table"><thead><tr><th>Weapon</th><th>Qty</th><th></th></tr></thead><tbody>${weaponRows}</tbody></table></div>
-    </div>
-    <div class="panel">
-      <div class="panel-header"><span class="panel-title">Armor & Shields</span></div>
-      <div class="panel-body" style="padding:0;"><table class="item-table"><thead><tr><th>Armor</th><th>Qty</th><th></th></tr></thead><tbody>${armorRows}</tbody></table></div>
-    </div>
-    <div class="panel">
-      <div class="panel-header"><span class="panel-title">Accessories</span></div>
-      <div class="panel-body" style="padding:0;"><table class="item-table"><thead><tr><th>Accessory</th><th>Qty</th><th></th></tr></thead><tbody>${accRows}</tbody></table></div>
-    </div>
+    <div class="eq-category"><div class="eq-cat-title">Weapons</div>${buildEquipSection('w', WEAPON_GROUPS, EQUIPMENT_WEAPONS)}</div>
+    <div class="eq-category"><div class="eq-cat-title">Armor & Shields</div>${buildEquipSection('a', ARMOR_GROUPS, EQUIPMENT_ARMOR)}</div>
+    <div class="eq-category"><div class="eq-cat-title">Accessories & Ammo</div>${buildEquipSection('acc', ACCESSORY_GROUPS, EQUIPMENT_ACCESSORIES)}</div>
   `;
+}
+
+export function toggleEquipGroup(key) {
+  initEquipOpen();
+  equipOpen.has(key) ? equipOpen.delete(key) : equipOpen.add(key);
+  renderEquipment();
+}
+
+export function adjEquip(prefix, fi, delta) {
+  const arr  = prefix === 'w' ? EQUIPMENT_WEAPONS : prefix === 'a' ? EQUIPMENT_ARMOR : EQUIPMENT_ACCESSORIES;
+  state.equipment[arr[fi]] = Math.max(0, Math.min(99, (state.equipment[arr[fi]] || 0) + delta));
+  renderEquipment();
 }
 
 export function renderItems() { renderInventoryTable('items-ui', CONSUMABLE_ITEMS, 'items', 'Consumable Items'); }

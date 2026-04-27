@@ -689,49 +689,170 @@ export const CONSUMABLE_ITEMS = [
   'Sleep Mote','Blind Mote','Silence Mote','Poison Mote',
 ];
 
+// Weapons: 199 items in save file order (IDs 4097–4295, index = ID − 4097)
 export const EQUIPMENT_WEAPONS = [
-  'Dagger','Mage Masher','Chopper','Gladius','Orichalcum Dirk',"Hunter's Blade",
-  'Broadsword','Longsword','Ancient Sword','Lohengrin','Demonsbane','Bastard Sword',
-  'Diamond Sword','Deathbringer','Durandal','Blood Sword','Excalibur','Tournesol',
-  'Claymore','Defender','Save the Queen','Ultima Blade','Ragnarok',
-  'Kotetsu','Masamune','Masamune I','Yagyu Darkblade',
-  'Javelin','Partisan','Holy Lance','Gungnir','Dragon Whisker','Zodiac Spear',
-  'Oaken Pole','Cypress Pole','Gokuu Pole','Whale Whisker',
-  'Shortbow','Silver Bow','Killer Bow','Yoichi Bow','Artemis Bow','Sagittarius',
-  'Bowgun','Paramina Crossbow','Gastrophetes',
-  'Altair','Capella','Sirius','Ras Algethi','Spica','Arcturus','Fomalhaut',
-  'Handaxe','War Hammer','Sledgehammer','Greataxe','Scorpion Tail',
-  'Hornito','Fumarole','Caldera','Volcano',
-  'Rod','Serpent Rod','Healing Rod','Holy Rod','Rod of Faith',
-  'Oak Staff','Flame Staff','Glacial Staff','Staff of the Magi',
-  'Mace','Bronze Mace','Doom Mace','Zeus Mace','Grand Mace',
+  // Swords 4097–4113
+  'Broadsword','Longsword','Iron Sword','Zwill Blade','Ancient Sword','Blood Sword',
+  'Lohengrin','Flametongue','Demonsbane','Icebrand','Platinum Sword','Bastard Sword',
+  'Diamond Sword','Runeblade','Deathbringer','Stoneblade','Durandal',
+  // Great Swords 4114–4120
+  'Claymore','Defender','Save the Queen','Ragnarok','Ultima Blade','Excalibur','Tournesol',
+  // Katana 4121–4130
+  'Kotetsu','Osafune','Kogarasumaru','Magoroku','Murasame','Kiku-ichimonji',
+  'Yakei','Ame-no-Murakumo','Muramasa','Masamune',
+  // Ninja Swords 4131–4137
+  'Ashura','Sakura-saezuri','Kagenui','Koga Blade','Iga Blade','Orochi','Yagyu Darkblade',
+  // Spears 4138–4149
+  'Javelin','Spear','Partisan','Heavy Lance','Storm Spear','Obelisk',
+  'Halberd','Trident','Holy Lance','Gungnir','Dragon Whisker','Zodiac Spear',
+  // Poles 4150–4161
+  'Oaken Pole','Cypress Pole','Battle Bamboo','Musk Stick','Iron Pole','Six-fluted Pole',
+  'Gokuu Pole','Zephyr Pole','Ivory Pole','Sweep','Eight-fluted Pole','Whale Whisker',
+  // Bows 4162–4175
+  'Shortbow','Silver Bow','Aevis Killer','Killer Bow','Longbow','Elfin Bow','Loxley Bow',
+  'Giant Stonebow','Burning Bow',"Traitor's Bow",'Yoichi Bow','Perseus Bow','Artemis Bow','Sagittarius',
+  // Crossbows 4176–4182
+  'Bowgun','Crossbow','Paramina Crossbow','Recurve Crossbow','Hunting Crossbow',
+  'Penetrator Crossbow','Gastrophetes',
+  // Guns 4183–4193
+  'Altair','Capella','Vega','Sirius','Betelgeuse','Ras Algethi','Aldebaran',
+  'Spica','Antares','Arcturus','Fomalhaut',
+  // Axes 4194–4200
+  'Handaxe','Broadaxe','Slasher','Hammerhead','Francisca','Greataxe','Golden Axe',
+  // Hammers 4201–4205
+  'Iron Hammer','War Hammer','Sledgehammer','Morning Star','Scorpion Tail',
+  // Daggers 4206–4216
+  'Dagger','Mage Masher',"Assassin's Dagger",'Chopper','Main Gauche','Gladius','Avenger',
+  'Orichalcum Dirk','Platinum Dagger','Zwill Crossblade',"Hunter's Blade",
+  // Rods 4217–4224
+  'Rod','Serpent Rod','Healing Rod','Gaia Rod','Power Rod','Empyrean Rod','Holy Rod','Rod of Faith',
+  // Staves 4225–4234
+  'Oak Staff','Cherry Staff',"Wizard's Staff",'Flame Staff','Storm Staff',
+  'Glacial Staff','Golden Staff',"Judicer's Staff",'Cloud Staff','Staff of the Magi',
+  // Maces 4235–4243
+  'Mace','Bronze Mace','Bhuj','Miter','Thorned Mace','Chaos Mace','Doom Mace','Zeus Mace','Grand Mace',
+  // Measures 4244–4249
+  'Gilt Measure','Arc Scale','Multiscale','Cross Scale','Caliper',"Euclid's Sextant",
+  // Hand-bombs 4250–4254
+  'Hornito','Fumarole','Tumulus','Caldera','Volcano',
+  // Special 4255–4274
+  'Cudgel','Mythril Sword',"Hero's Blade",'Treaty-Blade','Sword of Kings','Joyeuse',
+  'Chirijiraden','Nightmare','Flimsy Blade','Mythril Blade','Nightmare (2)','Masamune I',
+  'Orochi N',"Hunter's Blade F",'Wyrmhero Blade','Dragon Whisker L','Bone of Byblos',
+  'Gastrophetes S','Trango Tower','Seitengrat',
+  // Reserve slots 4275–4287
+  'Reserve-1','Reserve-2','Reserve-3','Reserve-4','Reserve-5','Reserve-6','Reserve-7',
+  'Reserve-8','Reserve-9','Reserve-10','Reserve-11','Reserve-12','Reserve-13',
+  // Variant / debug 4288–4295
+  'Blood Sword A','Excalipoor','Durandal A','Volcano T','Scorpion Tail F',
+  'Aldebaran Y','Whale Whisker N','Sagittarius A',
 ];
 
+// Armor: 140 items in save file order (IDs 4296–4435, index = ID − 4296)
 export const EQUIPMENT_ARMOR = [
-  'Leather Cap','Leather Clothing','Headgear','Chromed Leathers','Balaclava','Windbreaker',
-  'Green Beret','Survival Vest','Headband','Jujitsu Gi',"Officer's Hat",'Barrel Coat',
-  "Thief's Cap",'Ninja Gear','Crown of Laurels','Rubber Suit','Minerva Bustier','Renewing Morion',
-  'Cotton Cap','Cotton Shirt',"Wizard's Hat","Wizard's Robes","Mage's Hat","Mage's Habit",
-  "Sorcerer's Hat","Sorcerer's Habit",'Black Mask','Black Robes','White Mask','White Robes',
-  'Golden Skullcap','Glimmering Robes','Circlet','Lordly Robes',
-  'Leather Helm','Leather Armor','Bronze Helm','Bronze Armor','Iron Helm','Iron Armor',
-  'Barbut','Chainmail','Golden Helm','Golden Armor','Close Helmet','Demon Mail',
-  'Diamond Helm','Diamond Armor','Steel Mask','Mirror Mail','Platinum Helm','Platinum Armor',
-  'Dragon Helm','Dragon Mail','Grand Helm','Grand Armor',
-  'Genji Helm','Genji Armor','Genji Gloves','Genji Shield',
-  'Leather Shield','Buckler','Bronze Shield','Round Shield','Diamond Shield','Kaiser Shield',
-  'Crystal Shield','Aegis Shield','Shell Shield','Ensanguined Shield','Zodiac Escutcheon',
+  // Shields 4296–4315
+  'Gendarme','Leather Shield','Buckler','Bronze Shield','Round Shield','Shell Shield',
+  'Golden Shield','Ice Shield','Flame Shield','Diamond Shield','Platinum Shield','Dragon Shield',
+  'Crystal Shield','Genji Shield','Kaiser Shield','Aegis Shield','Demon Shield',
+  'Venetian Shield','Zodiac Escutcheon','Ensanguined Shield',
+  // Light Helms 4316–4336
+  'Leather Cap','Headgear','Headguard','Leather Headgear','Horned Hat','Balaclava',
+  "Soldier's Cap",'Green Beret','Red Cap','Headband','Pirate Hat','Goggle Mask',
+  'Adamant Hat',"Officer's Hat",'Chakra Band',"Thief's Cap",'Gigas Hat',
+  'Chaperon','Crown of Laurels','Renewing Morion','Dueling Mask',
+  // Mystic Helms 4337–4357
+  'Cotton Cap','Magick Curch','Pointy Hat','Topkapi Hat','Calot Hat',"Wizard's Hat",
+  'Lambent Hat','Feathered Cap',"Mage's Hat","Lamia's Tiara","Sorcerer's Hat",
+  'Black Cowl','Astrakhan Hat','Gaia Hat','Hypnocrown','Gold Hairpin',
+  "Celebrant's Miter",'Black Mask','White Mask','Golden Skullcap','Circlet',
+  // Heavy Helms 4358–4375
+  'Leather Helm','Bronze Helm','Sallet','Iron Helm','Barbut','Winged Helm',
+  'Golden Helm','Burgonet','Close Helmet','Bone Helm','Diamond Helm','Steel Mask',
+  'Platinum Helm',"Giant's Helmet",'Dragon Helm','Genji Helm','Magepower Shishak','Grand Helm',
+  // Light Armor 4376–4396
+  'Leather Clothing','Chromed Leathers','Leather Breastplate','Bronze Chestplate',
+  'Ringmail','Windbreaker','Heavy Coat','Survival Vest','Brigandine','Jujitsu Gi',
+  'Viking Coat','Metal Jerkin','Adamant Vest','Barrel Coat','Power Vest','Ninja Gear',
+  'Gigas Chestplate','Minerva Bustier','Rubber Suit','Mirage Vest','Brave Suit',
+  // Mystic Armor 4397–4417
+  'Cotton Shirt','Light Woven Shirt','Silken Shirt','Kilimweave Shirt',"Shepherd's Bolero",
+  "Wizard's Robes","Chanter's Djellaba","Traveler's Vestment","Mage's Habit",
+  "Enchanter's Habit","Sorcerer's Habit",'Black Garb','Carmagnole','Maduin Gear',
+  'Jade Gown','Gaia Gear',"Cleric's Robes",'White Robes','Black Robes',
+  'Glimmering Robes','Lordly Robes',
+  // Heavy Armor 4418–4435
+  'Leather Armor','Bronze Armor','Scale Armor','Iron Armor','Linen Cuirass','Chainmail',
+  'Golden Armor','Shielded Armor','Demon Mail','Bone Mail','Diamond Armor','Mirror Mail',
+  'Platinum Armor','Carabineer Mail','Dragon Mail','Genji Armor','Maximillian','Grand Armor',
 ];
 
+// Accessories + Ammo: 80 items in save file order (IDs 4436–4515, index = ID − 4436)
 export const EQUIPMENT_ACCESSORIES = [
-  'Orrachea Armlet','Firefly','Bangle','Diamond Armlet','Argyle Armlet',
-  'Battle Harness','Steel Gorget','Embroidered Tippet','Golden Amulet','Leather Gorget',
-  'Turtleshell Choker',"Thief's Cuffs",'Gauntlets','Amber Armlet','Black Belt',
-  'Jade Collar','Nishijin Belt','Pheasant Netsuke','Blazer Gloves','Gillie Boots',
-  'Steel Poleyns',"Sage's Ring",'Agate Ring','Ruby Ring','Bowline Sash',
-  'Cameo Belt','Cat-ear Hood','Bubble Belt','Sash','Power Armlet',
-  'Indigo Pendant','Winged Boots','Opal Ring','Hermes Sandals',
-  'Quasimodo Boots','Nihopalaoa','Jackboots','Ring of Renewal','Ribbon',
+  // Rings 4436–4441
+  'Opal Ring','Ruby Ring','Tourmaline Ring',"Sage's Ring",'Ring of Renewal','Agate Ring',
+  // Armlets & Gloves 4442–4453
+  'Bangle','Orrachea Armlet','Power Armlet','Argyle Armlet','Diamond Armlet','Amber Armlet',
+  'Armguard','Magick Gloves',"Thief's Cuffs",'Blazer Gloves','Genji Gloves','Gauntlets',
+  // Necklaces, Belts & Boots 4454–4481
+  'Turtleshell Choker','Nihopalaoa','Embroidered Tippet','Leather Gorget','Jade Collar',
+  'Steel Gorget','Rose Corsage','Pheasant Netsuke','Indigo Pendant','Golden Amulet',
+  'Bowline Sash','Firefly','Sash','Bubble Belt','Cameo Belt','Nishijin Belt','Black Belt',
+  'Battle Harness','Jackboots','Hermes Sandals','Gillie Boots','Steel Poleyns',
+  'Winged Boots','Quasimodo Boots','Manufacted Nethicite','Cat-ear Hood','Fuzzy Miter','Ribbon',
+  // Special 4482–4483
+  "Goddess's Magicite",'Dawn Shard',
+  // Arrows 4484–4491
+  'Onion Arrows','Parallel Arrows','Fiery Arrows','Bamboo Arrows',
+  'Lightning Arrows',"Assassin's Arrows",'Icecloud Arrows','Artemis Arrows',
+  // Bolts 4492–4499
+  'Onion Bolts','Long Bolts','Stone Bolts','Lead Bolts','Black Bolts','Time Bolts','Sapping Bolts','Grand Bolts',
+  // Shots 4500–4507
+  'Onion Shot','Silent Shot','Aqua Shot','Wyrmfire Shot','Mud Shot','Windslicer Shot','Dark Shot','Stone Shot',
+  // Bombs 4508–4515
+  'Onion Bombs','Poison Bombs','Stun Bombs','Oil Bombs','Chaos Bombs','Stink Bombs','Water Bombs','Castellanos',
+];
+
+export const WEAPON_GROUPS = [
+  { label: 'Swords',       items: ['Broadsword','Longsword','Iron Sword','Zwill Blade','Ancient Sword','Blood Sword','Lohengrin','Flametongue','Demonsbane','Icebrand','Platinum Sword','Bastard Sword','Diamond Sword','Runeblade','Deathbringer','Stoneblade','Durandal'] },
+  { label: 'Great Swords', items: ['Claymore','Defender','Save the Queen','Ragnarok','Ultima Blade','Excalibur','Tournesol'] },
+  { label: 'Katana',       items: ['Kotetsu','Osafune','Kogarasumaru','Magoroku','Murasame','Kiku-ichimonji','Yakei','Ame-no-Murakumo','Muramasa','Masamune'] },
+  { label: 'Ninja Swords', items: ['Ashura','Sakura-saezuri','Kagenui','Koga Blade','Iga Blade','Orochi','Yagyu Darkblade'] },
+  { label: 'Spears',       items: ['Javelin','Spear','Partisan','Heavy Lance','Storm Spear','Obelisk','Halberd','Trident','Holy Lance','Gungnir','Dragon Whisker','Zodiac Spear'] },
+  { label: 'Poles',        items: ['Oaken Pole','Cypress Pole','Battle Bamboo','Musk Stick','Iron Pole','Six-fluted Pole','Gokuu Pole','Zephyr Pole','Ivory Pole','Sweep','Eight-fluted Pole','Whale Whisker'] },
+  { label: 'Bows',         items: ['Shortbow','Silver Bow','Aevis Killer','Killer Bow','Longbow','Elfin Bow','Loxley Bow','Giant Stonebow','Burning Bow',"Traitor's Bow",'Yoichi Bow','Perseus Bow','Artemis Bow','Sagittarius'] },
+  { label: 'Crossbows',    items: ['Bowgun','Crossbow','Paramina Crossbow','Recurve Crossbow','Hunting Crossbow','Penetrator Crossbow','Gastrophetes'] },
+  { label: 'Guns',         items: ['Altair','Capella','Vega','Sirius','Betelgeuse','Ras Algethi','Aldebaran','Spica','Antares','Arcturus','Fomalhaut'] },
+  { label: 'Axes',         items: ['Handaxe','Broadaxe','Slasher','Hammerhead','Francisca','Greataxe','Golden Axe'] },
+  { label: 'Hammers',      items: ['Iron Hammer','War Hammer','Sledgehammer','Morning Star','Scorpion Tail'] },
+  { label: 'Daggers',      items: ['Dagger','Mage Masher',"Assassin's Dagger",'Chopper','Main Gauche','Gladius','Avenger','Orichalcum Dirk','Platinum Dagger','Zwill Crossblade',"Hunter's Blade"] },
+  { label: 'Rods',         items: ['Rod','Serpent Rod','Healing Rod','Gaia Rod','Power Rod','Empyrean Rod','Holy Rod','Rod of Faith'] },
+  { label: 'Staves',       items: ['Oak Staff','Cherry Staff',"Wizard's Staff",'Flame Staff','Storm Staff','Glacial Staff','Golden Staff',"Judicer's Staff",'Cloud Staff','Staff of the Magi'] },
+  { label: 'Maces',        items: ['Mace','Bronze Mace','Bhuj','Miter','Thorned Mace','Chaos Mace','Doom Mace','Zeus Mace','Grand Mace'] },
+  { label: 'Measures',     items: ['Gilt Measure','Arc Scale','Multiscale','Cross Scale','Caliper',"Euclid's Sextant"] },
+  { label: 'Hand-bombs',   items: ['Hornito','Fumarole','Tumulus','Caldera','Volcano'] },
+  { label: 'Special / IZJS', items: ['Cudgel','Mythril Sword',"Hero's Blade",'Treaty-Blade','Sword of Kings','Joyeuse','Chirijiraden','Nightmare','Flimsy Blade','Mythril Blade','Nightmare (2)','Masamune I','Orochi N',"Hunter's Blade F",'Wyrmhero Blade','Dragon Whisker L','Bone of Byblos','Gastrophetes S','Trango Tower','Seitengrat','Blood Sword A','Excalipoor','Durandal A','Volcano T','Scorpion Tail F','Aldebaran Y','Whale Whisker N','Sagittarius A'] },
+  { label: 'Reserve Slots', items: ['Reserve-1','Reserve-2','Reserve-3','Reserve-4','Reserve-5','Reserve-6','Reserve-7','Reserve-8','Reserve-9','Reserve-10','Reserve-11','Reserve-12','Reserve-13'] },
+];
+
+export const ARMOR_GROUPS = [
+  { label: 'Shields',      items: ['Gendarme','Leather Shield','Buckler','Bronze Shield','Round Shield','Shell Shield','Golden Shield','Ice Shield','Flame Shield','Diamond Shield','Platinum Shield','Dragon Shield','Crystal Shield','Genji Shield','Kaiser Shield','Aegis Shield','Demon Shield','Venetian Shield','Zodiac Escutcheon','Ensanguined Shield'] },
+  { label: 'Light Helms',  items: ['Leather Cap','Headgear','Headguard','Leather Headgear','Horned Hat','Balaclava',"Soldier's Cap",'Green Beret','Red Cap','Headband','Pirate Hat','Goggle Mask','Adamant Hat',"Officer's Hat",'Chakra Band',"Thief's Cap",'Gigas Hat','Chaperon','Crown of Laurels','Renewing Morion','Dueling Mask'] },
+  { label: 'Mystic Helms', items: ['Cotton Cap','Magick Curch','Pointy Hat','Topkapi Hat','Calot Hat',"Wizard's Hat",'Lambent Hat','Feathered Cap',"Mage's Hat","Lamia's Tiara","Sorcerer's Hat",'Black Cowl','Astrakhan Hat','Gaia Hat','Hypnocrown','Gold Hairpin',"Celebrant's Miter",'Black Mask','White Mask','Golden Skullcap','Circlet'] },
+  { label: 'Heavy Helms',  items: ['Leather Helm','Bronze Helm','Sallet','Iron Helm','Barbut','Winged Helm','Golden Helm','Burgonet','Close Helmet','Bone Helm','Diamond Helm','Steel Mask','Platinum Helm',"Giant's Helmet",'Dragon Helm','Genji Helm','Magepower Shishak','Grand Helm'] },
+  { label: 'Light Armor',  items: ['Leather Clothing','Chromed Leathers','Leather Breastplate','Bronze Chestplate','Ringmail','Windbreaker','Heavy Coat','Survival Vest','Brigandine','Jujitsu Gi','Viking Coat','Metal Jerkin','Adamant Vest','Barrel Coat','Power Vest','Ninja Gear','Gigas Chestplate','Minerva Bustier','Rubber Suit','Mirage Vest','Brave Suit'] },
+  { label: 'Mystic Armor', items: ['Cotton Shirt','Light Woven Shirt','Silken Shirt','Kilimweave Shirt',"Shepherd's Bolero","Wizard's Robes","Chanter's Djellaba","Traveler's Vestment","Mage's Habit","Enchanter's Habit","Sorcerer's Habit",'Black Garb','Carmagnole','Maduin Gear','Jade Gown','Gaia Gear',"Cleric's Robes",'White Robes','Black Robes','Glimmering Robes','Lordly Robes'] },
+  { label: 'Heavy Armor',  items: ['Leather Armor','Bronze Armor','Scale Armor','Iron Armor','Linen Cuirass','Chainmail','Golden Armor','Shielded Armor','Demon Mail','Bone Mail','Diamond Armor','Mirror Mail','Platinum Armor','Carabineer Mail','Dragon Mail','Genji Armor','Maximillian','Grand Armor'] },
+];
+
+export const ACCESSORY_GROUPS = [
+  { label: 'Rings',            items: ['Opal Ring','Ruby Ring','Tourmaline Ring',"Sage's Ring",'Ring of Renewal','Agate Ring'] },
+  { label: 'Armlets & Gloves', items: ['Bangle','Orrachea Armlet','Power Armlet','Argyle Armlet','Diamond Armlet','Amber Armlet','Armguard','Magick Gloves',"Thief's Cuffs",'Blazer Gloves','Genji Gloves','Gauntlets'] },
+  { label: 'Necklaces & Belts',items: ['Turtleshell Choker','Nihopalaoa','Embroidered Tippet','Leather Gorget','Jade Collar','Steel Gorget','Rose Corsage','Pheasant Netsuke','Indigo Pendant','Golden Amulet','Bowline Sash','Firefly','Sash','Bubble Belt','Cameo Belt','Nishijin Belt','Black Belt','Battle Harness','Jackboots','Hermes Sandals','Gillie Boots','Steel Poleyns','Winged Boots','Quasimodo Boots','Manufacted Nethicite','Cat-ear Hood','Fuzzy Miter','Ribbon'] },
+  { label: 'Special',          items: ["Goddess's Magicite",'Dawn Shard'] },
+  { label: 'Arrows',           items: ['Onion Arrows','Parallel Arrows','Fiery Arrows','Bamboo Arrows','Lightning Arrows',"Assassin's Arrows",'Icecloud Arrows','Artemis Arrows'] },
+  { label: 'Bolts',            items: ['Onion Bolts','Long Bolts','Stone Bolts','Lead Bolts','Black Bolts','Time Bolts','Sapping Bolts','Grand Bolts'] },
+  { label: 'Shots',            items: ['Onion Shot','Silent Shot','Aqua Shot','Wyrmfire Shot','Mud Shot','Windslicer Shot','Dark Shot','Stone Shot'] },
+  { label: 'Bombs',            items: ['Onion Bombs','Poison Bombs','Stun Bombs','Oil Bombs','Chaos Bombs','Stink Bombs','Water Bombs','Castellanos'] },
 ];
 
 export const LOOT_ITEMS = [
