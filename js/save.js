@@ -8,6 +8,16 @@ import {
 } from './data.js';
 import { notify, showPage } from './render.js';
 
+function setFileBanner(filename, format, byteLen) {
+  const banner = document.getElementById('file-banner');
+  if (!banner) return;
+  banner.innerHTML = `
+    <div class="status-dot loaded"></div>
+    <span>${filename} &middot; ${format.toUpperCase()} &middot; ${(byteLen / 1024).toFixed(1)} KB</span>
+  `;
+  banner.classList.remove('hidden');
+}
+
 // ============================================================
 // SESSION STORAGE
 // ============================================================
@@ -58,6 +68,7 @@ export function restoreFromSession() {
     document.getElementById('statusDot').classList.add('loaded');
     document.getElementById('statusText').textContent =
       `${filename} (${format.toUpperCase()}) — ${(data.length / 1024).toFixed(1)} KB`;
+    setFileBanner(filename, format, data.length);
     notify('Session restored.', 'success');
     showPage('general');
     return true;
@@ -105,6 +116,7 @@ export function processFile(file) {
     document.getElementById('statusDot').classList.add('loaded');
     document.getElementById('statusText').textContent =
       `${file.name} (${parsed.format.toUpperCase()}) — ${(parsed.data.length / 1024).toFixed(1)} KB`;
+    setFileBanner(file.name, parsed.format, parsed.data.length);
     notify('Save loaded! All values read from file.', 'success');
     showPage('general');
   };

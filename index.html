@@ -21,7 +21,14 @@
       <div class="status-dot" id="statusDot"></div>
       <span id="statusText">No save loaded</span>
     </div>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
+
+  <div class="nav-overlay" id="nav-overlay" onclick="closeNav()"></div>
+
+  <div class="file-banner hidden" id="file-banner"></div>
 
   <div class="main">
 

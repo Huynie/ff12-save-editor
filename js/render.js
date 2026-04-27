@@ -22,6 +22,10 @@ export function showPage(page) {
   const nav = document.getElementById('nav-' + page);
   if (nav) nav.classList.add('active');
 
+  document.querySelector('.sidebar')?.classList.remove('open');
+  document.getElementById('nav-overlay')?.classList.remove('open');
+  document.getElementById('hamburger')?.classList.remove('open');
+
   const renderers = {
     general:      renderEspers,
     characters:   renderCharacters,

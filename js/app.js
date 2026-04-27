@@ -56,6 +56,20 @@ Object.assign(window, {
   state,
 });
 
+function toggleNav() {
+  const open = document.querySelector('.sidebar').classList.toggle('open');
+  document.getElementById('nav-overlay').classList.toggle('open', open);
+  document.getElementById('hamburger').classList.toggle('open', open);
+}
+
+function closeNav() {
+  document.querySelector('.sidebar').classList.remove('open');
+  document.getElementById('nav-overlay').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+Object.assign(window, { toggleNav, closeNav });
+
 // Prevent the browser from navigating away when a file is dropped outside the dropzone
 document.addEventListener('dragover', e => e.preventDefault());
 document.addEventListener('drop',     e => e.preventDefault());
