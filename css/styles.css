@@ -293,12 +293,27 @@ header {
 
 .panel-body { padding: 20px; }
 
+/* GENERAL PAGE SUBSECTION */
+.general-subsection {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 16px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
 /* FORM ELEMENTS */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 16px;
 }
+
+.form-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.form-grid-3 { grid-template-columns: repeat(3, 1fr); }
 
 .form-group { display: flex; flex-direction: column; gap: 6px; }
 .form-group label {
