@@ -172,6 +172,13 @@ export function readSaveIntoState() {
     }
   });
 
+  for (let bit = 0; bit < 81; bit++) {
+    state.magicks[bit]  = ((readU8(buf, OFF.MAGICK_BIT_ARRAY + Math.floor(bit / 8)) >> (bit % 8)) & 1) === 1;
+  }
+  for (let bit = 0; bit < 24; bit++) {
+    state.technicks[bit] = ((readU8(buf, OFF.TECH_BIT_ARRAY + Math.floor(bit / 8)) >> (bit % 8)) & 1) === 1;
+  }
+
   CONSUMABLE_ITEMS.forEach((item, i) => { state.items[item] = readU8(buf, OFF.CITEM_QNTY_ARRAY + i); });
   LOOT_ITEMS.forEach((item, i) => { if (item) state.loot[item] = readU8(buf, OFF.LOOT_QNTY_ARRAY + i * 2); });
   EQUIPMENT_WEAPONS.forEach((item, i) => { state.equipment[item] = readU8(buf, OFF.WEAPON_QNTY_ARRAY  + i * 2); });
@@ -285,6 +292,19 @@ export function saveChanges() {
     }
     writeU16(buf, base + OFF.CHAR_GAMBIT_ON_OFF, onOff);
   });
+
+  for (let bit = 0; bit < 81; bit++) {
+    const byteIdx = Math.floor(bit / 8), bitIdx = bit % 8;
+    let b = readU8(buf, OFF.MAGICK_BIT_ARRAY + byteIdx);
+    b = state.magicks[bit] ? (b | (1 << bitIdx)) : (b & ~(1 << bitIdx));
+    writeU8(buf, OFF.MAGICK_BIT_ARRAY + byteIdx, b);
+  }
+  for (let bit = 0; bit < 24; bit++) {
+    const byteIdx = Math.floor(bit / 8), bitIdx = bit % 8;
+    let b = readU8(buf, OFF.TECH_BIT_ARRAY + byteIdx);
+    b = state.technicks[bit] ? (b | (1 << bitIdx)) : (b & ~(1 << bitIdx));
+    writeU8(buf, OFF.TECH_BIT_ARRAY + byteIdx, b);
+  }
 
   CONSUMABLE_ITEMS.forEach((item, i) => { writeU8(buf, OFF.CITEM_QNTY_ARRAY + i, Math.min(99, Math.max(0, state.items[item] || 0))); });
   LOOT_ITEMS.forEach((item, i) => { if (item) writeU8(buf, OFF.LOOT_QNTY_ARRAY + i * 2, Math.min(99, Math.max(0, state.loot[item] || 0))); });

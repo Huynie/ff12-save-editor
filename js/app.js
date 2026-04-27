@@ -11,7 +11,7 @@ import { showPage, notify,
   renderEquipment, addAllEquipment, toggleEquipGroup, adjEquip,
   renderItems, maxAllItems,
   renderLoot, maxAllLoot,
-  renderAbilities, toggleAbility, setAllAbilities,
+  renderAbilities, toggleMagick, toggleTechnick, setAllAbilities,
   renderMaps, toggleMap, setAllMaps,
   renderKeyItems, toggleKeyItem, setAllKeyItems,
   renderBazaar, toggleBazaar, setAllBazaar,
@@ -40,7 +40,7 @@ Object.assign(window, {
   renderEquipment, addAllEquipment, toggleEquipGroup, adjEquip,
   maxAllItems, maxAllLoot,
   // abilities
-  toggleAbility, setAllAbilities,
+  toggleMagick, toggleTechnick, setAllAbilities,
   // maps / keyitems / bestiary / den
   toggleMap, setAllMaps,
   toggleKeyItem, setAllKeyItems,

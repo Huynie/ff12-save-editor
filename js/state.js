@@ -1,7 +1,7 @@
 import {
   MAIN_CHARS, ESPERS, LICENSES, CONSUMABLE_ITEMS,
   EQUIPMENT_WEAPONS, EQUIPMENT_ARMOR, EQUIPMENT_ACCESSORIES,
-  LOOT_ITEMS, ABILITIES, STATUS_EFFECTS, MAPS,
+  LOOT_ITEMS, STATUS_EFFECTS, MAPS,
   KEY_ITEMS, BAZAAR_GOODS, BESTIARY_ENTRIES, SKY_PIRATES_DEN,
 } from './data.js';
 
@@ -42,7 +42,8 @@ export const state = {
   equipment:    Object.fromEntries([...EQUIPMENT_WEAPONS, ...EQUIPMENT_ARMOR, ...EQUIPMENT_ACCESSORIES].filter(Boolean).map(i => [i, 0])),
   items:        Object.fromEntries(CONSUMABLE_ITEMS.map(i => [i, 0])),
   loot:         Object.fromEntries(LOOT_ITEMS.filter(Boolean).map(i => [i, 0])),
-  abilities:    new Array(ABILITIES.length).fill(false),
+  magicks:      new Array(81).fill(false),
+  technicks:    new Array(24).fill(false),
   maps:         new Array(MAPS.length).fill(false),
   keyItems:     new Array(KEY_ITEMS.length).fill(false),
   bazaar:       new Array(BAZAAR_GOODS.length).fill(null).map(() => ({ activated: false, historyReset: false })),

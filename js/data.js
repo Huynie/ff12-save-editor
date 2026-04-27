@@ -965,21 +965,58 @@ export const LOOT_ITEMS = (() => {
   return a;
 })();
 
-export const ABILITIES = [
-  'Cure','Blindna','Vox','Poisona','Cura','Raise','Curaga','Stona','Regen',
-  'Cleanse','Esuna','Curaja','Dispel','Dispelga','Renew','Arise','Esunaga','Holy',
-  'Protect','Shell','Bravery','Faith','Protectga','Shellga',
-  'Fire','Thunder','Blizzard','Water','Aero','Fira','Thundara','Blizzara',
-  'Bio','Aeroga','Firaga','Thundaga','Blizzaga','Shock','Scourge','Flare','Scathe',
-  'Haste','Float','Hastega','Slow','Immobilize','Disable','Bleed','Break','Stop','Slowga',
-  'Countdown','Reflect','Reflectga','Balance','Warp','Berserk','Vanish','Vanishga',
-  'Gravity','Graviga','Oil','Reverse','Decoy','Drain','Syphon','Bubble',
-  'Ardor','Death','Dark','Darkra','Darkga',
-  'Steal','Libra','First Aid','Poach','Charge','Horology','Souleater',
-  'Traveler','Numerology','Shear','Achilles','Gil Toss','Charm',
-  'Sight Unseeing','Infuse','Addle','Bonecrusher','Shades of Black',
-  'Stamp','Expose','Revive','1000 Needles','Wither','Telekinesis',
+// Magick bit index = ID - 12288 (stored in MAGICK_BIT_ARRAY, 12 bytes = 96 bits)
+export const MAGICK_GROUPS = [
+  { label: 'White Magick', items: [
+    { bit:  0, name: 'Cure' },       { bit:  1, name: 'Blindna' },   { bit:  2, name: 'Vox' },
+    { bit:  3, name: 'Poisona' },    { bit:  4, name: 'Cura' },      { bit:  5, name: 'Raise' },
+    { bit:  6, name: 'Curaga' },     { bit:  7, name: 'Stona' },     { bit:  8, name: 'Regen' },
+    { bit:  9, name: 'Cleanse' },    { bit: 10, name: 'Esuna' },     { bit: 11, name: 'Curaja' },
+    { bit: 12, name: 'Dispel' },     { bit: 13, name: 'Dispelga' },  { bit: 14, name: 'Renew' },
+    { bit: 15, name: 'Arise' },      { bit: 16, name: 'Esunaga' },   { bit: 17, name: 'Holy' },
+    { bit: 51, name: 'Protect' },    { bit: 52, name: 'Shell' },     { bit: 53, name: 'Bravery' },
+    { bit: 54, name: 'Faith' },      { bit: 55, name: 'Protectga' }, { bit: 56, name: 'Shellga' },
+  ]},
+  { label: 'Black Magick', items: [
+    { bit: 18, name: 'Fire' },       { bit: 19, name: 'Thunder' },   { bit: 20, name: 'Blizzard' },
+    { bit: 21, name: 'Water' },      { bit: 22, name: 'Aero' },      { bit: 23, name: 'Fira' },
+    { bit: 24, name: 'Thundara' },   { bit: 25, name: 'Blizzara' },  { bit: 26, name: 'Bio' },
+    { bit: 27, name: 'Aeroga' },     { bit: 28, name: 'Firaga' },    { bit: 29, name: 'Thundaga' },
+    { bit: 30, name: 'Blizzaga' },   { bit: 31, name: 'Shock' },     { bit: 32, name: 'Scourge' },
+    { bit: 33, name: 'Flare' },      { bit: 34, name: 'Ardor' },     { bit: 35, name: 'Scathe' },
+  ]},
+  { label: 'Time Magick', items: [
+    { bit: 36, name: 'Haste' },      { bit: 37, name: 'Float' },     { bit: 38, name: 'Hastega' },
+    { bit: 39, name: 'Slow' },       { bit: 40, name: 'Immobilize' },{ bit: 41, name: 'Disable' },
+    { bit: 42, name: 'Bleed' },      { bit: 43, name: 'Break' },     { bit: 44, name: 'Stop' },
+    { bit: 45, name: 'Slowga' },     { bit: 46, name: 'Countdown' }, { bit: 47, name: 'Reflect' },
+    { bit: 48, name: 'Reflectga' },  { bit: 49, name: 'Balance' },   { bit: 50, name: 'Warp' },
+  ]},
+  { label: 'Green Magick', items: [
+    { bit: 57, name: 'Blind' },      { bit: 58, name: 'Oil' },       { bit: 59, name: 'Poison' },
+    { bit: 60, name: 'Silence' },    { bit: 61, name: 'Sleep' },     { bit: 62, name: 'Blindga' },
+    { bit: 63, name: 'Toxify' },     { bit: 64, name: 'Silencega' }, { bit: 65, name: 'Sleepga' },
+    { bit: 66, name: 'Reverse' },    { bit: 67, name: 'Berserk' },   { bit: 69, name: 'Confuse' },
+    { bit: 70, name: 'Decoy' },      { bit: 71, name: 'Vanish' },    { bit: 72, name: 'Vanishga' },
+  ]},
+  { label: 'Arcane Magick', items: [
+    { bit: 68, name: 'Death' },      { bit: 73, name: 'Drain' },     { bit: 74, name: 'Syphon' },
+    { bit: 75, name: 'Bubble' },     { bit: 76, name: 'Dark' },      { bit: 77, name: 'Darkra' },
+    { bit: 78, name: 'Darkga' },     { bit: 79, name: 'Gravity' },   { bit: 80, name: 'Graviga' },
+  ]},
 ];
+
+// Technick bit index = ID - 16384 (stored in TECH_BIT_ARRAY, 4 bytes = 32 bits)
+export const TECHNICK_GROUP = { label: 'Technicks', items: [
+  { bit:  0, name: 'First Aid' },      { bit:  1, name: 'Shades of Black' }, { bit:  2, name: 'Horology' },
+  { bit:  3, name: 'Stamp' },          { bit:  4, name: 'Achilles' },        { bit:  5, name: 'Charge' },
+  { bit:  6, name: 'Infuse' },         { bit:  7, name: 'Souleater' },       { bit:  8, name: 'Wither' },
+  { bit:  9, name: 'Addle' },          { bit: 10, name: 'Bonecrusher' },     { bit: 11, name: 'Steal' },
+  { bit: 12, name: 'Telekinesis' },    { bit: 13, name: 'Expose' },          { bit: 14, name: 'Shear' },
+  { bit: 15, name: 'Charm' },          { bit: 16, name: 'Revive' },          { bit: 17, name: 'Sight Unseeing' },
+  { bit: 18, name: 'Numerology' },     { bit: 19, name: 'Libra' },           { bit: 20, name: 'Poach' },
+  { bit: 21, name: '1000 Needles' },   { bit: 22, name: 'Traveler' },        { bit: 23, name: 'Gil Toss' },
+]};
 
 // 96 entries matching CHAR_PRMNT_EFFECTS bits 0-95 exactly (from exe XML)
 export const STATUS_EFFECTS = [

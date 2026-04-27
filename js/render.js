@@ -2,7 +2,7 @@ import { state } from './state.js';
 import {
   MAIN_CHARS, CHARACTERS, JOBS, ESPERS, LICENSES, DEFAULT_LICENSES, BOARD_LAYOUTS, AOZ_WEAPON_ALIASES,
   EQUIPMENT_WEAPONS, EQUIPMENT_ARMOR, EQUIPMENT_ACCESSORIES, WEAPON_GROUPS, ARMOR_GROUPS, ACCESSORY_GROUPS,
-  CONSUMABLE_ITEMS, LOOT_ITEMS, ABILITIES, STATUS_EFFECTS,
+  CONSUMABLE_ITEMS, LOOT_ITEMS, MAGICK_GROUPS, TECHNICK_GROUP, STATUS_EFFECTS,
   MAPS, KEY_ITEMS, BAZAAR_GOODS, BESTIARY_ENTRIES, SKY_PIRATES_DEN,
   GAMBIT_CONDITIONS, GAMBIT_ACTIONS,
 } from './data.js';
@@ -462,25 +462,36 @@ export function maxAllLoot() {
 // ============================================================
 
 export function renderAbilities() {
-  document.getElementById('abilities-ui').innerHTML = `
-    <div class="panel">
-      <div class="panel-header"><span class="panel-title">Magicks & Technicks</span></div>
-      <div class="panel-body">
-        <div class="license-grid">
-          ${ABILITIES.map((ab, i) => `
-            <div class="license-item ${state.abilities[i] ? 'active' : ''}" onclick="toggleAbility(${i})">
-              <div class="license-check">${state.abilities[i] ? '✓' : ''}</div>
-              <span>${ab}</span>
-            </div>
-          `).join('')}
+  const allGroups = [...MAGICK_GROUPS, TECHNICK_GROUP];
+  document.getElementById('abilities-ui').innerHTML = allGroups.map(group => {
+    const isTechnick = group === TECHNICK_GROUP;
+    const toggleFn  = isTechnick ? 'toggleTechnick' : 'toggleMagick';
+    const arr        = isTechnick ? state.technicks   : state.magicks;
+    return `
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">${group.label}</span></div>
+        <div class="panel-body">
+          <div class="license-grid">
+            ${group.items.map(item => `
+              <div class="license-item ${arr[item.bit] ? 'active' : ''}" onclick="${toggleFn}(${item.bit})">
+                <div class="license-check">${arr[item.bit] ? '✓' : ''}</div>
+                <span>${item.name}</span>
+              </div>
+            `).join('')}
+          </div>
         </div>
       </div>
-    </div>
-  `;
+    `;
+  }).join('');
 }
 
-export function toggleAbility(i) { state.abilities[i] = !state.abilities[i]; renderAbilities(); }
-export function setAllAbilities(val) { state.abilities.fill(val); renderAbilities(); }
+export function toggleMagick(bit)   { state.magicks[bit]   = !state.magicks[bit];   renderAbilities(); }
+export function toggleTechnick(bit) { state.technicks[bit] = !state.technicks[bit]; renderAbilities(); }
+export function setAllAbilities(val) {
+  state.magicks.fill(val);
+  state.technicks.fill(val);
+  renderAbilities();
+}
 
 // ============================================================
 // TOGGLE-GRID PAGES (Maps, Key Items, Bestiary, Den)
