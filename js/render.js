@@ -325,14 +325,18 @@ export function renderEffects() {
   const char = state.chars[effCurrentChar];
 
   document.getElementById('effects-grid').innerHTML = EFFECT_GROUPS.map(group => {
-    const header = `<div class="eff-group-header">${group.label}</div>`;
-    const items  = STATUS_EFFECTS.slice(group.start, group.end).map((eff, j) => {
-      const i     = group.start + j;
-      const on    = char.effects[i];
-      const title = eff.comment ? ` title="${eff.comment}"` : '';
-      return `<div class="eff-item ${on ? 'eff-on' : ''}" onclick="toggleEffect(${i})"${title}>${eff.name}</div>`;
+    const items = STATUS_EFFECTS.slice(group.start, group.end).map((eff, j) => {
+      const i   = group.start + j;
+      const on  = char.effects[i];
+      const tip = eff.comment ? ` title="${eff.comment}"` : '';
+      return `<div class="license-item ${on ? 'active' : ''}" onclick="toggleEffect(${i})"${tip}>${eff.name}</div>`;
     }).join('');
-    return header + items;
+    return `
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">${group.label}</span></div>
+        <div class="panel-body"><div class="license-grid">${items}</div></div>
+      </div>
+    `;
   }).join('');
 }
 

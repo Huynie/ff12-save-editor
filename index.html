@@ -254,20 +254,15 @@
       <div id="page-effects" class="hidden">
         <div class="action-bar">
           <span class="action-bar-title">STATUS EFFECTS EDITOR</span>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="setAllEffects(true)">All On</button>
+            <button class="btn btn-danger"  onclick="setAllEffects(false)">All Off</button>
+          </div>
           <button class="btn btn-success" onclick="saveChanges()">💾 Apply</button>
         </div>
         <div style="padding: 20px 0;">
           <div class="character-tabs" id="eff-char-tabs"></div>
-          <div class="panel">
-            <div class="panel-header">
-              <span class="panel-title">Permanent Effects</span>
-              <div class="btn-group">
-                <button class="btn btn-primary" onclick="setAllEffects(true)">All On</button>
-                <button class="btn btn-danger"  onclick="setAllEffects(false)">All Off</button>
-              </div>
-            </div>
-            <div class="panel-body" id="effects-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:5px;"></div>
-          </div>
+          <div id="effects-grid"></div>
         </div>
       </div>
 

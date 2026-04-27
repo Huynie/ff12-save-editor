@@ -445,6 +445,11 @@ select option { background: var(--bg3); }
 
 @media (max-width: 600px) {
   .item-list { grid-template-columns: 1fr; }
+
+  #abilities-ui .panel,
+  #effects-grid .panel {
+    min-height: 100dvh;
+  }
 }
 
 /* PILL ITEMS — abilities / maps / key items / bestiary / den */
@@ -495,20 +500,23 @@ select option { background: var(--bg3); }
   background: rgba(200,168,75,0.2);
 }
 
-/* ABILITIES PAGE — category panels in a flex flow */
-#abilities-ui {
+/* ABILITIES + STATUS EFFECTS — category panels in a flex flow */
+#abilities-ui,
+#effects-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
   align-items: flex-start;
 }
 
-#abilities-ui .panel {
+#abilities-ui .panel,
+#effects-grid .panel {
   flex: 1 1 340px;
   margin-bottom: 0;
 }
 
-#abilities-ui .panel-body {
+#abilities-ui .panel-body,
+#effects-grid .panel-body {
   padding: 12px 14px;
 }
 
